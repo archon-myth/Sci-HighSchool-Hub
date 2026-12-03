@@ -14,7 +14,8 @@ A:\Sci-HighSchool-Hub\
 ├── docs/                       # เอกสารประกอบการพัฒนา
 │   ├── 01-WEB-IMPROVEMENTS.md      # แผนปรับปรุงหน้าเว็บ, UX/UI, Performance & Build
 │   ├── 02-CURRICULUM-PROJ14.md     # เทียบเนื้อหา ม.ปลาย (พื้นฐาน + เพิ่มเติม) กับ Project 14
-│   └── 03-SUMMARY-AND-FORMULAS.md  # แนวทางปรับปรุงการสรุปเนื้อหาและคลังสูตร
+│   ├── 03-SUMMARY-AND-FORMULAS.md  # แนวทางปรับปรุงการสรุปเนื้อหาและคลังสูตร
+│   └── 04-IMPLEMENTATION-PLAN.md   # แผนลงมือทำโดยละเอียด Phase 2–4 (ระดับไฟล์/สคีมา/เกณฑ์ตรวจรับ)
 ├── assets/
 │   ├── css/styles.css          # KaTeX + Custom CSS
 │   ├── js/images.js            # รูปภาพ Base64 (โลโก้และทีมผู้จัดทำ)

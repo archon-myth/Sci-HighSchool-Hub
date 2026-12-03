@@ -1,0 +1,21 @@
+{
+  "name": "sci-highschool-hub",
+  "version": "1.0.0",
+  "description": "เว็บแอปพลิเคชันสรุปเนื้อหา สูตร และแบบทดสอบวิทยาศาสตร์ระดับมัธยมศึกษาตอนปลาย (รายวิชาหลัก/พื้นฐาน และรายวิชาเพิ่มเติม) อ้างอิงหลักสูตร สสวท. ([Project 14](https://proj14.ipst.ac.th/))",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "python -m http.server 5500",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i src/input.css -o assets/css/tailwind.built.css --minify",
+    "build:singlefile": "python scripts/build-singlefile.py",
+    "build": "npm run build:css && npm run build:singlefile"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "katex": "^0.16.9",
+    "tailwindcss": "^3.4.19"
+  }
+}

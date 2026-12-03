@@ -1,6 +1,6 @@
 # 04 — แผนลงมือทำโดยละเอียด (Implementation Plan: Phase 2–4)
 
-เอกสารนี้แตกขั้นตอนการลงมือทำระดับไฟล์ สคีมา รหัสบทเรียน และเกณฑ์ตรวจรับ (Acceptance Criteria) สำหรับ **Phase 2, Phase 3 และ Phase 4** ของ `Sci-HighSchool-Hub` โดยอ้างอิงหลักสูตร สสวท. ([Project 14](https://proj14.ipst.ac.th/))
+เอกสารนี้แตกขั้นตอนการลงมือทำระดับไฟล์ สคีมา รหัสบทเรียน และเกณฑ์ตรวจรับ (Acceptance Criteria) สำหรับ **Phase 2, Phase 3 และ Phase 4** ของ `Sci-HighSchool-Hub` โดยอ้างอิงหลักสูตร สสวท. ([Project 14](https://proj14.ipst.ac.th/) และคลังความรู้ [SciMath สสวท.](https://www.scimath.org/))
 
 ---
 

@@ -4,36 +4,21 @@
 
 ---
 
-## 1. การแก้ปัญหาการเปิดแบบไฟล์เดี่ยว (Offline & Assets)
-- **ฟอนต์ KaTeX (`assets/css/styles.css`):**
-  - ปัจจุบันมีการอ้างอิง `url(fonts/KaTeX_...)` จำนวน 61 จุดแบบ relative path ซึ่งจะโหลดไม่ขึ้นเมื่อเปิดไฟล์เดี่ยวโดยไม่มีโฟลเดอร์ `fonts/`
-  - **แนวทาง:** นำไฟล์ `.woff2` ของ KaTeX มาวางใน `assets/css/fonts/` สำหรับโหมด multi-file และฝังเป็น Base64 `data:font/woff2;base64,...` ตอน build เป็นไฟล์เดี่ยว
-- **Google Fonts Fallback:**
-  - กำหนด font stack สำรองภาษาไทยที่อ่านง่าย (เช่น `'Noto Sans Thai'`, `'Sarabun'`, `system-ui`, `sans-serif`) เมื่อใช้งานแบบไม่มีอินเทอร์เน็ต
-- **บีบอัดรูปภาพ (`assets/js/images.js`):**
-  - ปัจจุบันรูป Base64 รวมกัน ~1.19 MB ควรแปลงเป็น WebP และปรับขนาดให้เหมาะสมกับหน้าจอจริง
+## 1. การแก้ปัญหาการเปิดแบบไฟล์เดี่ยว (Offline & Assets) — ✅ Done
+- **ฟอนต์ KaTeX (`assets/css/styles.css`):** ✅ คัดลอกฟอนต์ 60 ไฟล์ลง `assets/css/fonts/` และฝัง Base64 `.woff2` ใน `dist/index.html` ผ่าน `scripts/build-singlefile.py`
+- **Google Fonts Fallback:** ✅ เพิ่ม `'Noto Sans Thai'`, `'system-ui'` ใน `tailwind.config.cjs`
+- **บีบอัดรูปภาพ (`assets/js/images.js`):** ✅ แปลงเป็น WebP ลดจาก `621.8 KB` เหลือ `105.0 KB`
 
 ---
 
-## 2. ประสิทธิภาพและ Build Pipeline
-- **เปลี่ยนจาก Tailwind Runtime เป็น Static CSS:**
-  - ปัจจุบันใช้ `assets/vendor/tailwind.js` ประมวลผลคลาสในเบราว์เซอร์ตอนโหลดหน้า
-  - **แนวทาง:** ใช้ Tailwind CLI หรือ Vite build ออกมาเป็น CSS ขนาดเล็กเฉพาะคลาสที่ใช้งานจริง
-- **Single-File Distribution:**
-  - พัฒนาแยกไฟล์ในโฟลเดอร์โครงการ แล้วใช้ `vite-plugin-singlefile` สำหรับ export เป็น `dist/index.html` เมื่อต้องการแจกจ่ายแบบไฟล์เดียว
+## 2. ประสิทธิภาพและ Build Pipeline — ✅ Done
+- **Static CSS:** ✅ เปลี่ยนจาก `tailwind.js` runtime เป็น `assets/css/tailwind.built.css` (`tailwindcss@3`)
+- **Single-File Distribution:** ✅ ใช้ `npm run build` สร้าง `dist/index.html` ขนาด `2,433.7 KB`
 
 ---
 
-## 3. ปรับปรุง UI/UX และ Accessibility
-- **ตัวกรองระดับชั้นและประเภทวิชา (`SubjectFilter.js` & `App.js`):**
-  - เพิ่มตัวกรอง `ระดับชั้น`: `ทั้งหมด` | `ม.4` | `ม.5` | `ม.6`
-  - เพิ่มตัวกรอง `ประเภทวิชา`: `ทั้งหมด` | `รายวิชาหลัก (พื้นฐาน)` | `รายวิชาเพิ่มเติม`
-- **Modal & Keyboard Accessibility (`LessonModal.js`, `QuizActiveModal.js`):**
-  - รองรับการกดปุ่ม `Esc` เพื่อปิด modal
-  - ล็อก scroll ของ `<body>` ขณะเปิด modal และคืนค่าเมื่อปิด
-  - เพิ่มสารบัญย่อ (Floating TOC) ด้านข้างใน `LessonModal` เพื่อข้ามไปมาระหว่างหัวข้อได้เร็วขึ้น
-- **ความเสถียรและข้อมูลผู้เรียน (`ProgressDashboard.js`, `App.js`):**
-  - เพิ่ม React `ErrorBoundary` กันหน้าจอขาวหากข้อมูลบทเรียนหรือสมการผิดพลาด
-  - เพิ่มปุ่ม **Export / Import Progress (JSON)** จาก `localStorage` เพื่อย้ายเครื่องได้
-  - เก็บประวัติการทำข้อสอบหลายรอบ (คะแนนสูงสุด, คะแนนล่าสุด, สถิติข้อที่ตอบผิดบ่อย)
-  - เพิ่มระบบ **Bookmark** บทเรียน/สูตรที่ต้องการทบทวนซ้ำ
+## 3. ปรับปรุง UI/UX และ Accessibility — ✅ Done
+- **ตัวกรองระดับชั้นและประเภทวิชา (`SubjectFilter.js` & `app.js`):** ✅ เพิ่มตัวกรอง ม.4/ม.5/ม.6, วิชาหลัก/เพิ่มเติม, บุ๊กมาร์ก พร้อมยุบตัวกรองเพิ่มเติมบนมือถือ และตัดตัวกรองซ้ำใน `Navbar.js`
+- **หน้าอ่านบทเรียน (`LessonModal.js`):** ✅ เปลี่ยนเป็น 2-Column Reader บนคอม + Full-screen บนมือถือ, แถบสารบัญถาวร, Reading Progress Bar, ปุ่มปรับขนาดอักษร (`ก`/`ก+`), กด `Esc` ปิด, ล็อก scroll พื้นหลัง, และตัดปุ่ม `ปิดหน้าต่าง` ซ้ำซ้อนออก
+- **ความสะดวกในการใช้งาน:** ✅ เพิ่ม Mobile Bottom Navigation Bar, คีย์ลัด `/` โฟกัสช่องค้นหา, คลิกทั้งใบของ `LessonCard`, และซ่อนเอฟเฟกต์พื้นหลังขณะอ่าน/ทำควิซ
+- **ความเสถียรและข้อมูลผู้เรียน (`ProgressDashboard.js`, `app.js`):** ✅ เพิ่ม React `ErrorBoundary`, ปุ่ม **Export / Import JSON**, ประวัติควิซหลายรอบ และ **Bookmark**

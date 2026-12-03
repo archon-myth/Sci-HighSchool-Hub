@@ -19,15 +19,16 @@
 ---
 
 ### Phase 1: ปรับปรุงหน้าเว็บ (UI / UX / Accessibility) — ✅ Done
-1. **เพิ่มตัวกรองระดับชั้นและประเภทวิชา:**
-   - เพิ่ม state `selectedGrade` (`all` | `m4` | `m5` | `m6`) และ `selectedTrack` (`all` | `core` พื้นฐาน | `elective` เพิ่มเติม) ใน `App.js` และ `SubjectFilter.js`
-2. **ปรับปรุง Modal & Keyboard Navigation (`LessonModal.js`, `QuizActiveModal.js`):**
-   - กด `Esc` เพื่อปิด modal, ล็อก scroll ของ `<body>` ขณะเปิด modal, และทำ focus trap
-   - เพิ่ม Table of Contents (สารบัญลอย) ด้านข้างใน `LessonModal` เพื่อให้กระโดดข้าม 9 หัวข้อในบทเรียนได้ทันที
-3. **ระบบความก้าวหน้าและข้อสอบ (`ProgressDashboard.js`, `QuizCenter.js`):**
-   - บันทึกประวัติการทำข้อสอบหลายรอบ (Best Score + Latest Score + ข้อที่ตอบผิดบ่อย)
-   - เพิ่มปุ่ม **Export / Import JSON** จาก `localStorage` ป้องกันข้อมูลหายเมื่อเปลี่ยนเครื่อง
-   - เพิ่ม **Bookmark / รายการโปรด** และ **React ErrorBoundary** กันหน้าขาว
+1. **เพิ่มตัวกรองระดับชั้นและประเภทวิชา (Done ✅):**
+   - เพิ่ม `selectedGrade` (`all` | `m4` | `m5` | `m6`), `selectedTrack` (`all` | `core` | `elective`) และ `onlyBookmarked` ใน `app.js`, `lessonsData.js`, `SubjectFilter.js`
+   - ตัดตัวเลือกเทอมซ้ำซ้อนออกจาก `Navbar.js` และยุบตัวกรองเพิ่มเติมบนมือถือไว้ในปุ่ม `ตัวกรองเพิ่มเติม ▾`
+2. **หน้าอ่านบทเรียนแบบเน้นผู้เรียน (Done ✅):**
+   - **คอมพิวเตอร์ (`lg+`):** 2-Column Reader (Sticky Sidebar สารบัญ 1–9 ซ้าย + คอลัมน์อ่านเนื้อหาขวา)
+   - **มือถือ (`< lg`):** Full-screen Reader + แถบสารบัญแนวนอนตรึงไว้ใต้ Top Bar (ไม่หายเมื่อเลื่อน)
+   - **ตัวช่วยอ่าน:** Reading Progress Bar (`0%–100%`), ปุ่มปรับขนาดตัวอักษร (`ก` / `ก+`), ซ่อนเอฟเฟกต์พื้นหลังชั่วคราวขณะอ่าน/ทำควิซ (Focus Mode), กด `Esc` ปิด, ล็อก scroll พื้นหลัง และ Footer ใหม่ (`บทก่อนหน้า` | `ทำควิซ` | `บทถัดไป`)
+3. **ความสะดวกบนมือถือ/คอม & ระบบความก้าวหน้า (Done ✅):**
+   - เพิ่ม Mobile Bottom Navigation Bar, คีย์ลัด `/` โฟกัสช่องค้นหา, คลิกทั้งใบของ `LessonCard`
+   - บันทึกประวัติควิซหลายรอบ (`sci_m5_quiz_history`), ปุ่ม **Export / Import JSON**, **Bookmark** (`sci_m5_bookmarks`) และ **React `ErrorBoundary`**
 
 ---
 

@@ -19,7 +19,23 @@ function LessonModal({
   const modalBodyRef = React.useRef(null);
   const [activeSection, setActiveSection] = React.useState('sec-overview');
   const [scrollProgress, setScrollProgress] = React.useState(0);
-  const [largeFont, setLargeFont] = React.useState(false);
+  const [largeFont, setLargeFont] = React.useState(() => {
+    try {
+      return localStorage.getItem('sci_m5_large_font') === 'true';
+    } catch (e) {
+      return false;
+    }
+  });
+
+  const toggleLargeFont = () => {
+    setLargeFont(prev => {
+      const next = !prev;
+      try {
+        localStorage.setItem('sci_m5_large_font', String(next));
+      } catch (e) {}
+      return next;
+    });
+  };
 
   React.useEffect(() => {
     setActiveSection('sec-overview');
@@ -124,13 +140,13 @@ function LessonModal({
           key: 'topbar-actions',
           className: 'flex items-center gap-1.5 shrink-0'
         }, [
-          // Font size toggle for readability
+          // Font size toggle for readability (persisted)
           React.createElement('button', {
             key: 'top-font',
-            onClick: () => setLargeFont(prev => !prev),
-            title: largeFont ? 'ขนาดตัวอักษรปกติ' : 'ขยายตัวอักษรให้อ่านง่ายขึ้น',
-            className: `px-2 py-1.5 rounded-xl text-xs font-heading font-bold transition-colors ${
-              largeFont ? 'bg-white text-slate-900' : 'bg-white/20 hover:bg-white/30 text-white'
+            onClick: toggleLargeFont,
+            title: largeFont ? 'ขนาดตัวอักษรอัตโนมัติ (ปกติ)' : 'ขยายตัวอักษรให้อ่านง่ายขึ้น',
+            className: `px-2.5 py-1.5 rounded-xl text-xs font-heading font-bold transition-colors shrink-0 ${
+              largeFont ? 'bg-white text-slate-900 shadow-xs' : 'bg-white/20 hover:bg-white/30 text-white'
             }`
           }, largeFont ? 'ก+' : 'ก'),
 
@@ -138,7 +154,7 @@ function LessonModal({
             key: 'top-read',
             onClick: () => onToggleRead(lesson.id),
             title: isRead ? 'อ่านจบแล้ว' : 'ทำเครื่องหมายว่าอ่านแล้ว',
-            className: `px-2.5 py-1.5 rounded-xl text-xs font-heading font-medium flex items-center gap-1 transition-colors ${
+            className: `px-2.5 py-1.5 rounded-xl text-xs font-heading font-medium flex items-center gap-1 transition-colors shrink-0 ${
               isRead ? 'bg-emerald-500 text-white' : 'bg-white/20 hover:bg-white/30 text-white'
             }`
           }, [
@@ -150,7 +166,7 @@ function LessonModal({
             key: 'top-bm',
             onClick: () => onToggleBookmark(lesson.id),
             title: isBookmarked ? 'นำออกจากบุ๊กมาร์ก' : 'บุ๊กมาร์ก',
-            className: `p-1.5 rounded-xl transition-colors ${
+            className: `p-1.5 rounded-xl transition-colors shrink-0 ${
               isBookmarked ? 'bg-amber-400 text-slate-900' : 'bg-white/20 hover:bg-white/30 text-white'
             }`
           }, React.createElement(Icons.Bookmark, { size: 15 })),
@@ -159,7 +175,7 @@ function LessonModal({
             key: 'top-close-x',
             onClick: onClose,
             'aria-label': 'ปิดหน้าต่าง',
-            className: 'p-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors'
+            className: 'hidden sm:inline-flex p-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors shrink-0'
           }, React.createElement(Icons.X, { size: 16 }))
         ])
       ]),
@@ -272,7 +288,7 @@ function LessonModal({
           key: 'modal-body',
           ref: modalBodyRef,
           onScroll: handleBodyScroll,
-          className: `overflow-y-auto p-4 sm:p-8 space-y-8 flex-1 text-slate-700 dark:text-slate-300 ${largeFont ? 'text-base sm:text-lg leading-8' : 'leading-relaxed'}`
+          className: `overflow-y-auto p-4 sm:p-8 space-y-8 flex-1 text-slate-700 dark:text-slate-300 ${largeFont ? 'text-[17px] leading-8 sm:text-lg sm:leading-8' : 'text-[15px] leading-7 sm:text-base sm:leading-relaxed'}`
         }, [
         // Scrollable Lesson Hero Card (scrolls naturally out of view while reading)
         React.createElement('div', {

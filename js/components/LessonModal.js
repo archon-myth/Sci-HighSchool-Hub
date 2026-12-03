@@ -19,23 +19,6 @@ function LessonModal({
   const modalBodyRef = React.useRef(null);
   const [activeSection, setActiveSection] = React.useState('sec-overview');
   const [scrollProgress, setScrollProgress] = React.useState(0);
-  const [largeFont, setLargeFont] = React.useState(() => {
-    try {
-      return localStorage.getItem('sci_m5_large_font') === 'true';
-    } catch (e) {
-      return false;
-    }
-  });
-
-  const toggleLargeFont = () => {
-    setLargeFont(prev => {
-      const next = !prev;
-      try {
-        localStorage.setItem('sci_m5_large_font', String(next));
-      } catch (e) {}
-      return next;
-    });
-  };
 
   React.useEffect(() => {
     setActiveSection('sec-overview');
@@ -140,16 +123,6 @@ function LessonModal({
           key: 'topbar-actions',
           className: 'flex items-center gap-1.5 shrink-0'
         }, [
-          // Font size toggle for readability (persisted)
-          React.createElement('button', {
-            key: 'top-font',
-            onClick: toggleLargeFont,
-            title: largeFont ? 'ขนาดตัวอักษรอัตโนมัติ (ปกติ)' : 'ขยายตัวอักษรให้อ่านง่ายขึ้น',
-            className: `px-2.5 py-1.5 rounded-xl text-xs font-heading font-bold transition-colors shrink-0 ${
-              largeFont ? 'bg-white text-slate-900 shadow-xs' : 'bg-white/20 hover:bg-white/30 text-white'
-            }`
-          }, largeFont ? 'ก+' : 'ก'),
-
           React.createElement('button', {
             key: 'top-read',
             onClick: () => onToggleRead(lesson.id),
@@ -288,7 +261,7 @@ function LessonModal({
           key: 'modal-body',
           ref: modalBodyRef,
           onScroll: handleBodyScroll,
-          className: `overflow-y-auto p-4 sm:p-8 space-y-8 flex-1 text-slate-700 dark:text-slate-300 ${largeFont ? 'text-[17px] leading-8 sm:text-lg sm:leading-8' : 'text-[15px] leading-7 sm:text-base sm:leading-relaxed'}`
+          className: 'overflow-y-auto p-4 sm:p-8 space-y-8 flex-1 text-slate-700 dark:text-slate-300 text-[15px] leading-7 sm:text-base sm:leading-relaxed'
         }, [
         // Scrollable Lesson Hero Card (scrolls naturally out of view while reading)
         React.createElement('div', {

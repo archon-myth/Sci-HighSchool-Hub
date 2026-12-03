@@ -137,29 +137,11 @@ function Navbar({
         ]);
       })),
 
-      // Right: Semester Quick Switch & Theme Toggle & Mobile Menu Button
+      // Right: Theme Toggle, Weather, Fullscreen & Mobile Menu Button
       React.createElement('div', {
         key: 'right-actions',
         className: 'flex items-center gap-1.5 sm:gap-2 shrink-0'
       }, [
-        // Semester Selector Pills
-        React.createElement('div', {
-          key: 'semester-selector',
-          className: 'hidden xl:flex items-center p-1 rounded-xl bg-white/40 dark:bg-white/10 border border-white/60 dark:border-white/15 text-xs font-heading font-medium'
-        }, [
-          { val: 'all', label: 'ทุกเทอม' },
-          { val: '1', label: 'เทอม 1' },
-          { val: '2', label: 'เทอม 2' }
-        ].map(sem => React.createElement('button', {
-          key: sem.val,
-          onClick: () => setSelectedSemester(sem.val),
-          className: `px-2.5 py-1 rounded-lg whitespace-nowrap transition-all ${
-            selectedSemester === sem.val
-              ? 'bg-white/80 dark:bg-white/20 text-pink-600 dark:text-white shadow-xs font-semibold'
-              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-          }`
-        }, sem.label))),
-
         // Share Link Button
         onShare && React.createElement('button', {
           key: 'share-btn',
@@ -254,33 +236,8 @@ function Navbar({
     // Mobile Navigation Drawer (Dropdown)
     mobileMenuOpen && React.createElement('div', {
       key: 'mobile-menu-drawer',
-      className: 'md:hidden px-4 pt-2 pb-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl animate-fade-in'
+      className: 'md:hidden px-4 pt-3 pb-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl animate-fade-in'
     }, [
-      // Mobile Semester Selection
-      React.createElement('div', {
-        key: 'mobile-semester',
-        className: 'mb-4 pt-2'
-      }, [
-        React.createElement('span', {
-          className: 'text-xs font-heading font-semibold text-slate-400 uppercase tracking-wider block mb-2'
-        }, 'เลือกภาคเรียน'),
-        React.createElement('div', {
-          className: 'grid grid-cols-3 gap-2'
-        }, [
-          { val: 'all', label: 'ทั้งหมด' },
-          { val: '1', label: 'ภาคเรียนที่ 1' },
-          { val: '2', label: 'ภาคเรียนที่ 2' }
-        ].map(s => React.createElement('button', {
-          key: s.val,
-          onClick: () => setSelectedSemester(s.val),
-          className: `py-1.5 px-2 rounded-lg text-xs font-heading text-center font-medium border ${
-            selectedSemester === s.val
-              ? 'bg-blue-50 border-blue-500 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 dark:border-blue-600'
-              : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
-          }`
-        }, s.label)))
-      ]),
-
       // Mobile Nav Links
       React.createElement('div', {
         key: 'mobile-links',

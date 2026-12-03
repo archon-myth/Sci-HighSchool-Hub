@@ -443,9 +443,9 @@ function App() {
   return React.createElement('div', {
     className: 'relative min-h-screen text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200'
   }, [
-    // 0. Interactive Rainbow Pixel Background & Atmospheric Weather Overlay
-    window.RainbowPixelBg && React.createElement(window.RainbowPixelBg, { key: 'rainbow-bg' }),
-    window.WeatherEffect && React.createElement(window.WeatherEffect, { key: 'weather-effect', mode: weatherMode }),
+    // 0. Interactive Rainbow Pixel Background & Atmospheric Weather Overlay (hidden during reading/quiz for focus)
+    !(modalLesson || activeQuizLesson) && window.RainbowPixelBg && React.createElement(window.RainbowPixelBg, { key: 'rainbow-bg' }),
+    !(modalLesson || activeQuizLesson) && window.WeatherEffect && React.createElement(window.WeatherEffect, { key: 'weather-effect', mode: weatherMode }),
 
     // 1. Navbar
     React.createElement(Navbar, {

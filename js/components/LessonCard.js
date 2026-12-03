@@ -49,7 +49,8 @@ function LessonCard({
   const badge = getSubjectBadge(lesson.subject);
 
   return React.createElement('div', {
-    className: 'bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs hover-lift flex flex-col justify-between overflow-hidden relative group transition-all duration-200'
+    onClick: () => onOpenModal(lesson),
+    className: 'bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-xs hover-lift flex flex-col justify-between overflow-hidden relative group transition-all duration-200 cursor-pointer'
   }, [
     // Top Color Accent Bar
     React.createElement('div', {
@@ -131,7 +132,7 @@ function LessonCard({
         }, [
           React.createElement('button', {
             key: 'btn-read-more',
-            onClick: () => onOpenModal(lesson),
+            onClick: (e) => { e.stopPropagation(); onOpenModal(lesson); },
             className: 'flex-1 py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-heading text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors'
           }, [
             React.createElement('span', null, 'อ่านเนื้อหา'),
@@ -140,7 +141,7 @@ function LessonCard({
 
           React.createElement('button', {
             key: 'btn-take-quiz',
-            onClick: () => onStartQuiz(lesson.id),
+            onClick: (e) => { e.stopPropagation(); onStartQuiz(lesson.id); },
             title: 'ทำแบบทดสอบประจำบทนี้ (5 ข้อ)',
             className: 'py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-heading text-xs sm:text-sm font-medium flex items-center justify-center gap-1 transition-colors'
           }, [
@@ -150,7 +151,7 @@ function LessonCard({
 
           onToggleBookmark && React.createElement('button', {
             key: 'btn-bookmark-card',
-            onClick: () => onToggleBookmark(lesson.id),
+            onClick: (e) => { e.stopPropagation(); onToggleBookmark(lesson.id); },
             title: isBookmarked ? 'นำออกจากบุ๊กมาร์ก' : 'บันทึกบุ๊กมาร์ก',
             'aria-label': isBookmarked ? 'นำออกจากบุ๊กมาร์ก' : 'บันทึกบุ๊กมาร์ก',
             className: `p-2 rounded-xl border transition-colors ${

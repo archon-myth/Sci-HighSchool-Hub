@@ -18,13 +18,25 @@ function LessonModal({
 }) {
   const modalBodyRef = React.useRef(null);
   const [activeSection, setActiveSection] = React.useState('sec-overview');
+  const [scrollProgress, setScrollProgress] = React.useState(0);
+  const [largeFont, setLargeFont] = React.useState(false);
 
   React.useEffect(() => {
     setActiveSection('sec-overview');
+    setScrollProgress(0);
     if (modalBodyRef.current) {
       modalBodyRef.current.scrollTop = 0;
     }
   }, [lesson && lesson.id]);
+
+  const handleBodyScroll = () => {
+    const el = modalBodyRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    if (maxScroll > 0) {
+      setScrollProgress(Math.min(100, Math.round((el.scrollTop / maxScroll) * 100)));
+    }
+  };
 
   const scrollToSection = (secId) => {
     setActiveSection(secId);
@@ -75,10 +87,10 @@ function LessonModal({
   return React.createElement('div', {
     className: 'fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4 md:p-6 animate-fade-in'
   }, [
-    // Modal Container
+    // Modal Container (Max-w-5xl on desktop for 2-column reader, full screen on mobile)
     React.createElement('div', {
       key: 'modal-container',
-      className: 'bg-white dark:bg-slate-900 rounded-none sm:rounded-3xl max-w-4xl w-full h-full sm:h-auto max-h-screen sm:max-h-[92vh] flex flex-col shadow-2xl border-0 sm:border border-slate-200 dark:border-slate-800 overflow-hidden relative'
+      className: 'bg-white dark:bg-slate-900 rounded-none sm:rounded-3xl max-w-5xl w-full h-full sm:h-[92vh] flex flex-col shadow-2xl border-0 sm:border border-slate-200 dark:border-slate-800 overflow-hidden relative'
     }, [
       // 1. Compact Sticky Top Bar (~52px)
       React.createElement('div', {
@@ -92,9 +104,12 @@ function LessonModal({
           React.createElement('button', {
             key: 'btn-back-close',
             onClick: onClose,
-            'aria-label': 'ปิดหน้าต่าง',
-            className: 'p-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors shrink-0'
-          }, React.createElement(Icons.ChevronLeft, { size: 18 })),
+            'aria-label': 'กลับหน้ารวมบทเรียน',
+            className: 'px-2.5 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors shrink-0 flex items-center gap-1 text-xs font-heading font-medium'
+          }, [
+            React.createElement(Icons.ChevronLeft, { size: 16 }),
+            React.createElement('span', { className: 'hidden sm:inline' }, 'กลับ')
+          ]),
           React.createElement('span', {
             key: 'topbar-ch',
             className: 'px-2 py-0.5 rounded-md text-[11px] font-mono bg-black/25 text-white/95 shrink-0'
@@ -109,6 +124,16 @@ function LessonModal({
           key: 'topbar-actions',
           className: 'flex items-center gap-1.5 shrink-0'
         }, [
+          // Font size toggle for readability
+          React.createElement('button', {
+            key: 'top-font',
+            onClick: () => setLargeFont(prev => !prev),
+            title: largeFont ? 'ขนาดตัวอักษรปกติ' : 'ขยายตัวอักษรให้อ่านง่ายขึ้น',
+            className: `px-2 py-1.5 rounded-xl text-xs font-heading font-bold transition-colors ${
+              largeFont ? 'bg-white text-slate-900' : 'bg-white/20 hover:bg-white/30 text-white'
+            }`
+          }, largeFont ? 'ก+' : 'ก'),
+
           React.createElement('button', {
             key: 'top-read',
             onClick: () => onToggleRead(lesson.id),
@@ -139,11 +164,20 @@ function LessonModal({
         ])
       ]),
 
-      // 2. Persistent Slim Quick-Jump TOC Bar (Always visible, never disappears!)
+      // Reading Progress Bar
+      React.createElement('div', {
+        key: 'reading-progress-track',
+        className: 'h-1 w-full bg-slate-200 dark:bg-slate-800 flex-shrink-0'
+      }, React.createElement('div', {
+        className: 'h-full bg-gradient-to-r from-pink-500 to-sky-500 transition-all duration-150',
+        style: { width: `${scrollProgress}%` }
+      })),
+
+      // 2. Mobile/Tablet Persistent Slim Quick-Jump TOC Bar (< lg)
       React.createElement('nav', {
-        key: 'modal-toc',
+        key: 'modal-toc-mobile',
         'aria-label': 'สารบัญบทเรียน',
-        className: 'flex-shrink-0 flex flex-nowrap overflow-x-auto items-center gap-1.5 px-3 sm:px-5 py-2 bg-slate-100/95 dark:bg-slate-800/95 border-b border-slate-200 dark:border-slate-700/80 text-xs'
+        className: 'lg:hidden flex-shrink-0 flex flex-nowrap overflow-x-auto items-center gap-1.5 px-3 sm:px-5 py-2 bg-slate-100/95 dark:bg-slate-800/95 border-b border-slate-200 dark:border-slate-700/80 text-xs'
       }, [
         { id: 'sec-overview', label: '1. ภาพรวม' },
         { id: 'sec-objectives', label: '2. จุดประสงค์' },
@@ -168,12 +202,78 @@ function LessonModal({
         }, item.label);
       })),
 
-      // 3. Scrollable Modal Body (Hero Banner + All 9 Sections)
+      // 3. Main 2-Column Body Wrapper (Desktop Sidebar + Scrollable Reading Area)
       React.createElement('div', {
-        key: 'modal-body',
-        ref: modalBodyRef,
-        className: 'overflow-y-auto p-4 sm:p-8 space-y-8 flex-1 text-slate-700 dark:text-slate-300'
+        key: 'modal-2col-wrap',
+        className: 'flex-1 flex flex-col lg:flex-row overflow-hidden'
       }, [
+        // Desktop Left Sticky Sidebar TOC (lg+)
+        React.createElement('aside', {
+          key: 'desktop-toc-sidebar',
+          className: 'hidden lg:flex lg:w-64 flex-shrink-0 flex-col justify-between p-4 bg-slate-50/90 dark:bg-slate-800/50 border-r border-slate-200 dark:border-slate-800 overflow-y-auto'
+        }, [
+          React.createElement('div', { key: 'toc-list-wrap', className: 'space-y-1' }, [
+            React.createElement('div', {
+              key: 'toc-heading',
+              className: 'text-[11px] font-heading font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2.5 mb-2'
+            }, 'สารบัญบทเรียน'),
+            ...[
+              { id: 'sec-overview', label: '1. ภาพรวมของบทเรียน' },
+              { id: 'sec-objectives', label: '2. จุดประสงค์การเรียนรู้' },
+              { id: 'sec-content', label: '3. เนื้อหาหลัก' },
+              { id: 'sec-vocab', label: '4. คำศัพท์สำคัญ' },
+              ...(lesson.formulas && lesson.formulas.length > 0 ? [{ id: 'sec-formulas', label: '5. สูตรและสมการ' }] : []),
+              ...(lesson.variables && lesson.variables.length > 0 ? [{ id: 'sec-variables', label: '6. ตารางตัวแปร' }] : []),
+              { id: 'sec-apps', label: '7. การประยุกต์ใช้' },
+              { id: 'sec-tips', label: '8. เทคนิคทำข้อสอบ' },
+              { id: 'sec-refs', label: '9. แหล่งอ้างอิง' }
+            ].map(item => {
+              const isCurrent = activeSection === item.id;
+              return React.createElement('button', {
+                key: item.id,
+                type: 'button',
+                onClick: () => scrollToSection(item.id),
+                className: `w-full text-left px-3 py-2 rounded-xl text-xs font-heading font-medium transition-colors ${
+                  isCurrent
+                    ? 'bg-gradient-to-r from-pink-500 to-sky-500 text-white shadow-xs font-semibold'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/60'
+                }`
+              }, item.label);
+            })
+          ]),
+
+          React.createElement('div', {
+            key: 'sidebar-progress-box',
+            className: 'pt-4 mt-4 border-t border-slate-200 dark:border-slate-700/80 space-y-2'
+          }, [
+            React.createElement('div', {
+              key: 'sp-txt',
+              className: 'flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-mono'
+            }, [
+              React.createElement('span', null, 'ความคืบหน้าการอ่าน'),
+              React.createElement('span', { className: 'font-bold text-pink-600 dark:text-sky-400' }, `${scrollProgress}%`)
+            ]),
+            React.createElement('button', {
+              key: 'sp-quiz',
+              onClick: () => {
+                onClose();
+                onStartQuiz(lesson.id);
+              },
+              className: 'w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors'
+            }, [
+              React.createElement(Icons.HelpCircle, { size: 15 }),
+              React.createElement('span', null, 'ทำแบบทดสอบบทนี้')
+            ])
+          ])
+        ]),
+
+        // Scrollable Reading Column
+        React.createElement('div', {
+          key: 'modal-body',
+          ref: modalBodyRef,
+          onScroll: handleBodyScroll,
+          className: `overflow-y-auto p-4 sm:p-8 space-y-8 flex-1 text-slate-700 dark:text-slate-300 ${largeFont ? 'text-base sm:text-lg leading-8' : 'leading-relaxed'}`
+        }, [
         // Scrollable Lesson Hero Card (scrolls naturally out of view while reading)
         React.createElement('div', {
           key: 'lesson-hero-card',
@@ -444,37 +544,42 @@ function LessonModal({
             React.createElement(Icons.ExternalLink, { size: 16, className: 'text-blue-600 dark:text-blue-400 ml-2' })
           ])))
         ])
+      ])
       ]),
 
-      // Modal Footer: Navigation between lessons
+      // Modal Footer: Clean Navigation + Primary Quiz CTA (No redundant close button)
       React.createElement('div', {
         key: 'modal-footer',
-        className: 'p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex items-center justify-between gap-3 flex-shrink-0'
+        className: 'px-3 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/95 flex items-center justify-between gap-2 flex-shrink-0'
       }, [
         prevLesson
           ? React.createElement('button', {
               onClick: () => onSelectLesson(prevLesson),
-              className: 'px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center gap-1.5 transition-colors'
+              className: 'px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center gap-1 transition-colors min-w-0'
             }, [
-              React.createElement(Icons.ChevronLeft, { size: 18 }),
-              React.createElement('span', { className: 'hidden sm:inline' }, 'บทก่อนหน้า:'),
-              React.createElement('span', { className: 'truncate max-w-[120px] sm:max-w-[180px]' }, prevLesson.title)
+              React.createElement(Icons.ChevronLeft, { size: 18, className: 'shrink-0' }),
+              React.createElement('span', { className: 'truncate max-w-[110px] sm:max-w-[180px]' }, prevLesson.title)
             ])
           : React.createElement('div', null),
 
         React.createElement('button', {
-          onClick: onClose,
-          className: 'px-5 py-2 rounded-xl bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 font-heading text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity'
-        }, 'ปิดหน้าต่าง'),
+          onClick: () => {
+            onClose();
+            onStartQuiz(lesson.id);
+          },
+          className: 'px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-heading text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-xs transition-colors shrink-0'
+        }, [
+          React.createElement(Icons.HelpCircle, { size: 16 }),
+          React.createElement('span', null, 'ทำควิซ')
+        ]),
 
         nextLesson
           ? React.createElement('button', {
               onClick: () => onSelectLesson(nextLesson),
-              className: 'px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/60 flex items-center gap-1.5 transition-colors'
+              className: 'px-3 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 flex items-center gap-1 transition-colors min-w-0'
             }, [
-              React.createElement('span', { className: 'hidden sm:inline' }, 'บทถัดไป:'),
-              React.createElement('span', { className: 'truncate max-w-[120px] sm:max-w-[180px]' }, nextLesson.title),
-              React.createElement(Icons.ChevronRight, { size: 18 })
+              React.createElement('span', { className: 'truncate max-w-[110px] sm:max-w-[180px]' }, nextLesson.title),
+              React.createElement(Icons.ChevronRight, { size: 18, className: 'shrink-0' })
             ])
           : React.createElement('div', null)
       ])

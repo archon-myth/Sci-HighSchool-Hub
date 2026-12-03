@@ -18,6 +18,7 @@ function SubjectFilter({
   totalMatchingLessons,
   onResetFilters
 }) {
+  const [showMoreFilters, setShowMoreFilters] = React.useState(false);
   const subjects = [
     {
       id: 'all',
@@ -113,10 +114,31 @@ function SubjectFilter({
       }))
     ]),
 
+    // Mobile Toggle for Extra Filters (Grade / Track / Bookmark)
+    React.createElement('div', {
+      key: 'mobile-filter-toggle-row',
+      className: 'sm:hidden flex items-center justify-between gap-2 mb-3'
+    }, [
+      React.createElement('button', {
+        key: 'btn-toggle-extra-filters',
+        type: 'button',
+        onClick: () => setShowMoreFilters(prev => !prev),
+        className: 'px-3 py-1.5 rounded-xl text-xs font-heading font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 shadow-xs'
+      }, [
+        React.createElement(Icons.Search, { size: 14, className: 'text-pink-500' }),
+        React.createElement('span', null, showMoreFilters ? 'ซ่อนตัวกรองเพิ่มเติม ▲' : 'ตัวกรองระดับชั้น / หลักสูตร / บุ๊กมาร์ก ▾')
+      ]),
+      onResetFilters && (selectedSubject !== 'all' || selectedSemester !== 'all' || selectedGrade !== 'all' || selectedTrack !== 'all' || onlyBookmarked) && React.createElement('button', {
+        key: 'mobile-quick-reset',
+        onClick: onResetFilters,
+        className: 'px-2.5 py-1.5 rounded-xl text-xs font-heading font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800'
+      }, 'ล้าง')
+    ]),
+
     // Grade, Track & Bookmark Filter Bar
     React.createElement('div', {
       key: 'grade-track-bar',
-      className: 'flex flex-wrap items-center justify-between gap-3 mb-6 p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80'
+      className: `${showMoreFilters ? 'flex' : 'hidden sm:flex'} flex-wrap items-center justify-between gap-3 mb-6 p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80`
     }, [
       React.createElement('div', {
         key: 'grade-track-groups',

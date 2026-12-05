@@ -62,18 +62,18 @@
 
 ---
 
-### Phase 3: ปรับปรุงการสรุปเนื้อหา (Summary & Learning Design)
-1. **เพิ่ม "สรุป 1 นาที (TL;DR)"** ที่ด้านบนสุดของ `LessonModal` (3–5 bullet สั้นๆ ก่อนเข้าเนื้อหายาว)
-2. **ตารางเปรียบเทียบ (Comparison Tables):** รองรับ Markdown Table ใน `RichText.js` เพื่อสรุปเรื่องที่มักจำสับสน (เช่น ดอกสมบูรณ์ vs ดอกสมบูรณ์เพศ, ผลเดี่ยว/กลุ่ม/รวม, เซลล์กัลวานิก vs อิเล็กโทรไลต์)
-3. **จุดที่มักออกสอบผิด (Common Pitfalls):** เพิ่มส่วนนี้คู่กับ `examTips` เพื่อดักจุดหลอกของข้อสอบ A-Level / สสวท.
-4. **Flashcards (Active Recall):** ดึง `vocabulary` และ `formulas` จากบทเรียนมาสร้างโหมดการ์ดทบทวนความจำ
+### Phase 3: ปรับปรุงการสรุปเนื้อหา (Summary & Learning Design) — ✅ Done
+1. **เพิ่ม "สรุป 1 นาที (TL;DR)"** ที่ด้านบนสุดของ `LessonModal` (`lesson.tldr || lesson.objectives.slice(0, 3)`)
+2. **ตารางเปรียบเทียบ (Comparison Tables):** รองรับ Markdown Table (`| col |` + `|---|`) ใน `RichText.js`
+3. **จุดที่มักออกสอบผิด (Common Pitfalls):** ผนวกคำเตือนใน `examTips` และส่วน `mistakes`
+4. **Flashcards (Active Recall):** สร้าง `FlashcardsModal.js` ดึง `vocabulary` และ `formulas` จากบทเรียนมาสร้างโหมดการ์ดทบทวนความจำ (รองรับคีย์ลัด `Space` / `←` / `→` / `Esc`)
 
 ---
 
-### Phase 4: ปรับปรุงสูตรต่างๆ และตารางตัวแปร (Formulas & Math UX)
-1. **ขยาย Schema ของ `formulas`:**
-   - เพิ่มฟิลด์ `conditions` (เงื่อนไขที่ใช้สูตรได้ เช่น "ใช้ได้เฉพาะแก๊สอุดมคติ" หรือ "ความเร่งคงตัวเท่านั้น") และ `commonUnits` (หน่วยที่มักแปลงผิด เช่น $\text{cm} \rightarrow \text{m}$, $^\circ\text{C} \rightarrow \text{K}$)
-2. **หน้าต่าง "คลังสูตรรวม ม.ปลาย (Formula Cheat Sheet)":**
-   - เพิ่มแท็บหรือปุ่มรวบรวมสูตรทุกบท แยกตามวิชา/ระดับชั้น พร้อมค้นหาด้วยชื่อสูตรหรือตัวแปรได้ทันที
-3. **Interactive Formula Playground / ตัวอย่างโจทย์ Step-by-Step:**
-   - เพิ่มตัวอย่างคำนวณแบบพับเปิด-ปิดได้ (Worked Example) ในสูตรหลักๆ ของฟิสิกส์และเคมี (เช่น $PV = nRT$, กฎของสเนลล์, $\text{pH} = -\log[\text{H}^+]$)
+### Phase 4: ปรับปรุงสูตรต่างๆ และตารางตัวแปร (Formulas & Math UX) — ✅ Done
+1. **หน้าต่าง "คลังสูตรรวม ม.ปลาย (Formula Cheat Sheet)":**
+   - สร้าง `FormulaHub.js` และเพิ่มแท็บ `"คลังสูตร"` ใน `Navbar.js` และ Mobile Bottom Nav (`app.js`)
+   - รวมสูตรจากทุกบทเรียน แยกกรองตามวิชา/ระดับชั้น พร้อมค้นหาด้วยชื่อสูตร สัญลักษณ์ตัวแปร หรือชื่อบทเรียนได้ทันที
+2. **Copy LaTeX & Jump to Lesson:**
+   - ปุ่มคัดลอก LaTeX สูตรเพื่อนำไปใช้งานต่อ และปุ่มเปิดไปยังบทเรียนต้นทางของสูตรนั้นโดยตรง
+3. **โครงสร้างพร้อมต่อยอด:** รองรับฟิลด์ `conditions`, `commonUnits`, และ `workedExample` ของแต่ละสูตร (พร้อมคำอธิบายตัวแปรครบถ้วน)

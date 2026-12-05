@@ -61,6 +61,7 @@ function Navbar({
 
   const navItems = [
     { id: 'lessons', label: 'บทเรียนทั้งหมด', icon: Icons.BookOpen },
+    { id: 'formulas', label: 'คลังสูตร', icon: Icons.Zap },
     { id: 'quizzes', label: 'คลังแบบทดสอบ', icon: Icons.HelpCircle },
     { id: 'progress', label: 'ความก้าวหน้า', icon: Icons.Activity, badge: `${progressStats.completedCount}/${progressStats.totalCount}` },
     { id: 'about', label: 'เกี่ยวกับผู้จัดทำ', icon: Icons.Users }
@@ -100,14 +101,14 @@ function Navbar({
           }, [
             React.createElement('span', {
               className: 'font-heading font-bold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-pink-600 via-fuchsia-500 to-sky-500 dark:from-pink-400 dark:via-fuchsia-400 dark:to-sky-400 bg-clip-text text-transparent whitespace-nowrap'
-            }, 'Sci-M.5'),
+            }, 'Sci-Hub'),
             React.createElement('span', {
               className: 'text-[11px] px-2 py-0.5 rounded-full font-medium bg-white/70 dark:bg-white/10 text-pink-700 dark:text-sky-300 border border-pink-200/80 dark:border-white/15 hidden xl:inline-block whitespace-nowrap'
             }, 'วิทย์พลังสิบ')
           ]),
           React.createElement('p', {
             className: 'text-[11px] text-slate-600 dark:text-slate-300 font-medium hidden 2xl:block whitespace-nowrap'
-          }, 'Knowledge Hub • วิทยาศาสตร์ ม.5')
+          }, 'Knowledge Hub • วิทยาศาสตร์ ม.ปลาย')
         ])
       ]),
 

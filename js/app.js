@@ -177,7 +177,7 @@ function App() {
             return;
           }
         }
-        if (tab && ['lessons', 'quizzes', 'progress', 'about'].includes(tab)) {
+        if (tab && ['lessons', 'formulas', 'quizzes', 'progress', 'about'].includes(tab)) {
           setActiveTab(tab);
         }
       } catch (e) {}
@@ -552,6 +552,13 @@ function App() {
         ])
       ]),
 
+      // View: Formulas Hub
+      activeTab === 'formulas' && window.FormulaHub && React.createElement(window.FormulaHub, {
+        key: 'view-formulas',
+        allLessons,
+        onSelectLesson: handleOpenLessonModal
+      }),
+
       // View: Quizzes Center
       activeTab === 'quizzes' && React.createElement(QuizCenter, {
         key: 'view-quizzes',
@@ -594,11 +601,12 @@ function App() {
     React.createElement('nav', {
       key: 'mobile-bottom-nav',
       'aria-label': 'เมนูหลักมือถือ',
-      className: 'md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 shadow-lg'
+      className: 'md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5 shadow-lg'
     }, React.createElement('div', {
-      className: 'grid grid-cols-4 gap-1 max-w-md mx-auto'
+      className: 'grid grid-cols-5 gap-1 max-w-md mx-auto'
     }, [
       { id: 'lessons', label: 'บทเรียน', icon: Icons.BookOpen },
+      { id: 'formulas', label: 'สูตร', icon: Icons.Zap },
       { id: 'quizzes', label: 'ควิซ', icon: Icons.HelpCircle },
       { id: 'progress', label: 'สถิติ', icon: Icons.Activity },
       { id: 'about', label: 'ผู้จัดทำ', icon: Icons.Users }

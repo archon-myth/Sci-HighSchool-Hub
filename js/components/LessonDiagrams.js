@@ -230,6 +230,119 @@
       };
     }
 
+    // 7. Earth & Space: Earth Layers & Plate Tectonics
+    if (text.includes('โครงสร้างโลก') || text.includes('ธรณี') || text.includes('แผ่นดินไหว') || text.includes('ภูเขาไฟ') || text.includes('หิน')) {
+      return {
+        title: 'โครงสร้างภายในของโลก (เกณฑ์องค์ประกอบทางเคมี vs เชิงกล)',
+        subtitle: 'เปลือกโลก (Crust) • เนื้อโลก (Mantle) • แก่นโลกชั้นนอก (ของเหลว) • แก่นโลกชั้นใน (ของแข็ง)',
+        render: () => svgBox('ชั้นโครงสร้างโลกตามความลึก', 'คลื่น S-wave ผ่านแก่นโลกชั้นนอกไม่ได้ → ยืนยันว่าเป็นของเหลว', '0 0 600 210', [
+          React.createElement('circle', { key: 'e1', cx: 190, cy: 105, r: 85, fill: '#0ea5e9', fillOpacity: 0.16, stroke: '#0ea5e9', strokeWidth: 2.5 }),
+          React.createElement('circle', { key: 'e2', cx: 190, cy: 105, r: 68, fill: '#f97316', fillOpacity: 0.25, stroke: '#f97316', strokeWidth: 2 }),
+          React.createElement('circle', { key: 'e3', cx: 190, cy: 105, r: 38, fill: '#facc15', fillOpacity: 0.4, stroke: '#eab308', strokeWidth: 2 }),
+          React.createElement('circle', { key: 'e4', cx: 190, cy: 105, r: 18, fill: '#ef4444', fillOpacity: 0.75, stroke: '#dc2626', strokeWidth: 2 }),
+          txt(430, 50, '1. เปลือกโลก (Crust) — ของแข็ง (Si, Al)', { textAnchor: 'start', fontSize: 11, fill: '#0ea5e9', fontWeight: 'bold' }),
+          txt(430, 82, '2. เนื้อโลก (Mantle) — พลาสติก/แข็ง (Mg, Fe)', { textAnchor: 'start', fontSize: 11, fill: '#f97316', fontWeight: 'bold' }),
+          txt(430, 114, '3. แก่นโลกชั้นนอก — ของเหลว (Fe, Ni) เกิดสนามแม่เหล็ก', { textAnchor: 'start', fontSize: 11, fill: '#ca8a04', fontWeight: 'bold' }),
+          txt(430, 146, '4. แก่นโลกชั้นใน — ของแข็ง (ความดันสูงจัด)', { textAnchor: 'start', fontSize: 11, fill: '#ef4444', fontWeight: 'bold' }),
+          txt(430, 178, '• ธรณีภาค (Lithosphere) = เปลือกโลก + เนื้อโลกบนสุด', { textAnchor: 'start', fontSize: 11 })
+        ])
+      };
+    }
+
+    // 8. Astronomy: Stars & H-R Diagram / Solar System / Universe
+    if (text.includes('ดาวฤกษ์') || text.includes('เอกภพ') || text.includes('สุริยะ') || text.includes('กาแล็กซี') || text.includes('ทรงกลมฟ้า')) {
+      return {
+        title: 'แผนภาพ H-R (Hertzsprung–Russell Diagram) และสีของดาวฤกษ์',
+        subtitle: 'O B A F G K M (ร้อนฟ้า → เย็นแดง) | ดาวฤกษ์ส่วนใหญ่ใช้ชีวิตใน Main Sequence',
+        render: () => svgBox('สเปกตรัมสีและอุณหภูมิผิวดาวฤกษ์ (O → M)', 'สีน้ำเงิน-ขาว ร้อนที่สุด (~30,000 K) | สีแดง เย็นที่สุด (~3,000 K)', '0 0 600 175', [
+          React.createElement('line', { key: 'hr', x1: 60, y1: 75, x2: 540, y2: 75, stroke: 'currentColor', strokeWidth: 2, opacity: 0.3 }),
+          ...[
+            ['O', 85, '#3b82f6', '30,000K+'],
+            ['B', 155, '#60a5fa', '20,000K'],
+            ['A', 225, '#e2e8f0', '9,500K'],
+            ['F', 295, '#fef08a', '7,000K'],
+            ['G', 365, '#facc15', '5,800K (ดวงอาทิตย์)'],
+            ['K', 435, '#fb923c', '4,500K'],
+            ['M', 505, '#ef4444', '3,000K']
+          ].map(([sp, cx, col, temp], i) => React.createElement('g', { key: sp }, [
+            React.createElement('circle', { cx, cy: 75, r: 16 - i * 0.8, fill: col, stroke: '#475569', strokeWidth: 1.5 }),
+            txt(cx, 44, sp, { fontWeight: 'bold', fontSize: 13 }),
+            txt(cx, 114, temp, { fontSize: 10 })
+          ])),
+          txt(300, 150, 'เทคนิคจำ: "Oh Be A Fine Girl/Guy, Kiss Me" (ร้อนซ้าย → เย็นขวา)', { fontSize: 11, fontWeight: 'bold', fill: '#0ea5e9' })
+        ])
+      };
+    }
+
+    // 9. Biology: Photosynthesis & Plants
+    if (text.includes('สังเคราะห์ด้วยแสง') || text.includes('พืช') || text.includes('ดอก') || text.includes('คายน้ำ')) {
+      return {
+        title: 'กระบวนการสังเคราะห์ด้วยแสง (Light Reaction vs Calvin Cycle)',
+        subtitle: 'Light Reaction เกิดที่ Thylakoid (ได้ ATP, NADPH, O₂) | Calvin Cycle เกิดที่ Stroma (ตรึง CO₂ → น้ำตาล)',
+        render: () => svgBox('2 ขั้นตอนหลักในคลอโรพลาสต์ (Chloroplast)', '6CO₂ + 6H₂O + แสง ──▶ C₆H₁₂O₆ + 6O₂', '0 0 600 190', [
+          React.createElement('rect', { key: 'lr', x: 40, y: 30, width: 235, height: 130, rx: 16, fill: '#10b981', fillOpacity: 0.14, stroke: '#10b981', strokeWidth: 2 }),
+          txt(157, 55, '1. Light Reaction (Thylakoid)', { fill: '#10b981', fontWeight: 'bold' }),
+          txt(157, 82, 'รับ: แสง + H₂O (แตกตัว)', { fontSize: 11 }),
+          txt(157, 105, 'ปล่อย: แก๊สออกซิเจน (O₂)', { fontSize: 11, fill: '#0ea5e9', fontWeight: 'bold' }),
+          txt(157, 134, 'ส่งต่อ: ATP + NADPH', { fontSize: 11, fontWeight: 'bold' }),
+          txt(300, 98, '──▶', { fontSize: 18, fontWeight: 'bold' }),
+          React.createElement('rect', { key: 'cc', x: 325, y: 30, width: 235, height: 130, rx: 16, fill: '#f59e0b', fillOpacity: 0.14, stroke: '#f59e0b', strokeWidth: 2 }),
+          txt(442, 55, '2. Calvin Cycle (Stroma)', { fill: '#d97706', fontWeight: 'bold' }),
+          txt(442, 82, 'รับ: CO₂ + ATP + NADPH', { fontSize: 11 }),
+          txt(442, 105, 'เอนไซม์หลัก: RuBisCO', { fontSize: 11 }),
+          txt(442, 134, 'ได้: น้ำตาล (G3P → กลูโคส)', { fontSize: 11, fill: '#10b981', fontWeight: 'bold' })
+        ])
+      };
+    }
+
+    // 10. Biology: Nervous / Endocrine / Immune / Circulation
+    if (text.includes('ประสาท') || text.includes('ฮอร์โมน') || text.includes('ภูมิคุ้มกัน') || text.includes('ไหลเวียน') || text.includes('หายใจ')) {
+      return {
+        title: 'วงจรการตอบสนองของระบบประสาท (Reflex Arc & Homeostasis)',
+        subtitle: 'สิ่งเร้า → หน่วยรับความรู้สึก → เซลล์ประสาทรับความรู้สึก → ไขสันหลัง/สมอง → สั่งการ → หน่วยปฏิบัติงาน',
+        render: () => svgBox('เส้นทางกระแสประสาทและกลไกตอบสนอง', 'รีเฟล็กซ์ (Reflex) ประมวลผลที่ไขสันหลังทันที เพื่อความปลอดภัยสูงสุด', '0 0 600 165', [
+          ...[
+            ['1. สิ่งเร้า', 65, '#f43f5e'],
+            ['2. รับความรู้สึก', 180, '#f59e0b'],
+            ['3. ไขสันหลัง/สมอง', 300, '#8b5cf6'],
+            ['4. สั่งการ', 420, '#0ea5e9'],
+            ['5. กล้ามเนื้อ/ต่อม', 535, '#10b981']
+          ].map(([label, cx, col], idx) => React.createElement('g', { key: label }, [
+            idx < 4 && React.createElement('line', { x1: cx + 40, y1: 80, x2: cx + 75, y2: 80, stroke: 'currentColor', strokeWidth: 2, opacity: 0.5 }),
+            React.createElement('rect', { x: cx - 48, y: 54, width: 96, height: 52, rx: 12, fill: col, fillOpacity: 0.18, stroke: col, strokeWidth: 2 }),
+            txt(cx, 84, label, { fontSize: 11, fontWeight: 'bold' })
+          ]))
+        ])
+      };
+    }
+
+    // 11. Chemistry: Atom / Bonding / Organic / Polymer
+    if (text.includes('อะตอม') || text.includes('พันธะ') || text.includes('ธาตุ') || text.includes('อินทรีย์') || text.includes('พอลิเมอร์')) {
+      return {
+        title: 'เปรียบเทียบพันธะเคมีหลัก 3 ชนิด (Ionic vs Covalent vs Metallic)',
+        subtitle: 'การให้-รับ e⁻ (โลหะ+อโลหะ) vs การใช้ e⁻ ร่วมกัน (อโลหะ+อโลหะ) vs ทะเลอิเล็กตรอน (โลหะ)',
+        render: () => svgBox('ชนิดของพันธะเคมีและสมบัติสำคัญ', 'จุดเดือด: โครงผลึกร่างตาข่าย > ไอออนิก ≈ โลหะ > โคเวเลนต์โมเลกุลเดี่ยว', '0 0 600 180', [
+          React.createElement('rect', { key: 'i1', x: 25, y: 25, width: 170, height: 130, rx: 14, fill: '#8b5cf6', fillOpacity: 0.12, stroke: '#8b5cf6', strokeWidth: 2 }),
+          txt(110, 52, 'พันธะไอออนิก', { fill: '#8b5cf6', fontWeight: 'bold' }),
+          txt(110, 78, 'โลหะ (+) + อโลหะ (−)', { fontSize: 11 }),
+          txt(110, 102, 'ถ่ายโอน e⁻ (ให้–รับ)', { fontSize: 11 }),
+          txt(110, 128, 'ละลายน้ำนำไฟฟ้า • เปราะ', { fontSize: 10 }),
+
+          React.createElement('rect', { key: 'i2', x: 215, y: 25, width: 170, height: 130, rx: 14, fill: '#0ea5e9', fillOpacity: 0.12, stroke: '#0ea5e9', strokeWidth: 2 }),
+          txt(300, 52, 'พันธะโคเวเลนต์', { fill: '#0ea5e9', fontWeight: 'bold' }),
+          txt(300, 78, 'อโลหะ + อโลหะ', { fontSize: 11 }),
+          txt(300, 102, 'ใช้ e⁻ ร่วมกัน (1, 2, 3 คู่)', { fontSize: 11 }),
+          txt(300, 128, 'จุดเดือดต่ำ (ยกเว้นร่างตาข่าย)', { fontSize: 10 }),
+
+          React.createElement('rect', { key: 'i3', x: 405, y: 25, width: 170, height: 130, rx: 14, fill: '#f59e0b', fillOpacity: 0.12, stroke: '#f59e0b', strokeWidth: 2 }),
+          txt(490, 52, 'พันธะโลหะ', { fill: '#d97706', fontWeight: 'bold' }),
+          txt(490, 78, 'โลหะ + โลหะ', { fontSize: 11 }),
+          txt(490, 102, 'ทะเลอิเล็กตรอนอิสระ', { fontSize: 11 }),
+          txt(490, 128, 'นำไฟฟ้า/ความร้อนดี • ตีเป็นแผ่นได้', { fontSize: 10 })
+        ])
+      };
+    }
+
     return null;
   }
 

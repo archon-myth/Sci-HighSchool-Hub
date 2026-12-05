@@ -6,6 +6,7 @@
 function LessonCard({
   lesson,
   isRead,
+  quizResult = null,
   isBookmarked = false,
   onToggleBookmark,
   onOpenModal,
@@ -91,12 +92,27 @@ function LessonCard({
             }, lesson.track === 'core' ? 'หลัก' : 'เสริม')
           ]),
 
-          // Read status indicator badge
-          isRead && React.createElement('span', {
-            className: 'inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800'
+          // Read & Quiz status indicator badges
+          React.createElement('div', {
+            className: 'flex items-center gap-1.5 flex-wrap justify-end'
           }, [
-            React.createElement(Icons.CheckCircle, { size: 13 }),
-            React.createElement('span', null, 'อ่านแล้ว')
+            isRead && React.createElement('span', {
+              key: 'read-badge',
+              className: 'inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800'
+            }, [
+              React.createElement(Icons.CheckCircle, { size: 12 }),
+              React.createElement('span', null, 'อ่านแล้ว')
+            ]),
+            quizResult && React.createElement('span', {
+              key: 'quiz-badge',
+              className: `inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full font-mono font-bold border ${
+                quizResult.percentage >= 80
+                  ? 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700'
+                  : quizResult.percentage >= 60
+                  ? 'bg-blue-50 text-blue-700 border-blue-300 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-700'
+                  : 'bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-700'
+              }`
+            }, `${quizResult.percentage >= 80 ? '🏆' : quizResult.percentage >= 60 ? '🌟' : '📝'} ${quizResult.score}/${quizResult.total}`)
           ])
         ]),
 

@@ -51,6 +51,7 @@ function App() {
   const [selectedSubject, setSelectedSubject] = React.useState('all'); // 'all' | 'biology' | 'chemistry' | 'physics' | 'earth-space'
   const [selectedGrade, setSelectedGrade] = React.useState('all'); // 'all' | 'm4' | 'm5' | 'm6'
   const [selectedTrack, setSelectedTrack] = React.useState('all'); // 'all' | 'core' | 'elective'
+  const [selectedStatus, setSelectedStatus] = React.useState('all'); // 'all' | 'unread' | 'read' | 'unquizzed' | 'quizzed'
   const [onlyBookmarked, setOnlyBookmarked] = React.useState(false);
   const [searchQuery, setSearchQuery] = React.useState('');
 
@@ -455,18 +456,25 @@ function App() {
 
   // Filter lessons based on current state
   const matchingLessons = React.useMemo(() => {
-    if (typeof window.filterLessons === 'function') {
-      return window.filterLessons(
-        selectedSemester,
-        selectedSubject,
-        searchQuery,
-        selectedGrade,
-        selectedTrack,
-        onlyBookmarked ? bookmarks : null
-      );
-    }
-    return allLessons;
-  }, [allLessons, selectedSemester, selectedSubject, searchQuery, selectedGrade, selectedTrack, onlyBookmarked, bookmarks]);
+    const base = typeof window.filterLessons === 'function'
+      ? window.filterLessons(
+          selectedSemester,
+          selectedSubject,
+          searchQuery,
+          selectedGrade,
+          selectedTrack,
+          onlyBookmarked ? bookmarks : null
+        )
+      : allLessons;
+    if (selectedStatus === 'all') return base;
+    return base.filter(l => {
+      if (selectedStatus === 'unread') return !readLessons.includes(l.id);
+      if (selectedStatus === 'read') return readLessons.includes(l.id);
+      if (selectedStatus === 'unquizzed') return !quizScores[l.id];
+      if (selectedStatus === 'quizzed') return !!quizScores[l.id];
+      return true;
+    });
+  }, [allLessons, selectedSemester, selectedSubject, searchQuery, selectedGrade, selectedTrack, selectedStatus, onlyBookmarked, bookmarks, readLessons, quizScores]);
 
   // Stats for navbar badge
   const progressStats = {
@@ -539,6 +547,8 @@ function App() {
           setSelectedGrade,
           selectedTrack,
           setSelectedTrack,
+          selectedStatus,
+          setSelectedStatus,
           onlyBookmarked,
           setOnlyBookmarked,
           bookmarkCount: bookmarks.length,
@@ -548,6 +558,7 @@ function App() {
             setSelectedSemester('all');
             setSelectedGrade('all');
             setSelectedTrack('all');
+            setSelectedStatus('all');
             setOnlyBookmarked(false);
             setSearchQuery('');
           }
@@ -565,6 +576,7 @@ function App() {
               key: lesson.id,
               lesson,
               isRead: readLessons.includes(lesson.id),
+              quizResult: quizScores[lesson.id] || null,
               isBookmarked: bookmarks.includes(lesson.id),
               onToggleBookmark: toggleBookmark,
               onOpenModal: handleOpenLessonModal,
@@ -589,6 +601,7 @@ function App() {
                   setSelectedSemester('all');
                   setSelectedGrade('all');
                   setSelectedTrack('all');
+                  setSelectedStatus('all');
                   setOnlyBookmarked(false);
                 },
                 className: 'px-5 py-2.5 rounded-xl bg-blue-600 text-white font-heading text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm'

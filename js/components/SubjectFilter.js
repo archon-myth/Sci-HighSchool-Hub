@@ -12,6 +12,8 @@ function SubjectFilter({
   setSelectedGrade,
   selectedTrack = 'all',
   setSelectedTrack,
+  selectedStatus = 'all',
+  setSelectedStatus,
   onlyBookmarked = false,
   setOnlyBookmarked,
   bookmarkCount = 0,
@@ -130,7 +132,7 @@ function SubjectFilter({
         React.createElement(Icons.Search, { size: 14, className: 'text-pink-500' }),
         React.createElement('span', null, showMoreFilters ? 'ซ่อนตัวกรองเพิ่มเติม ▲' : 'ตัวกรองระดับชั้น / หลักสูตร / บุ๊กมาร์ก ▾')
       ]),
-      onResetFilters && (selectedSubject !== 'all' || selectedSemester !== 'all' || selectedGrade !== 'all' || selectedTrack !== 'all' || onlyBookmarked) && React.createElement('button', {
+      onResetFilters && (selectedSubject !== 'all' || selectedSemester !== 'all' || selectedGrade !== 'all' || selectedTrack !== 'all' || selectedStatus !== 'all' || onlyBookmarked) && React.createElement('button', {
         key: 'mobile-quick-reset',
         onClick: onResetFilters,
         className: 'px-2.5 py-1.5 rounded-xl text-xs font-heading font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800'
@@ -184,11 +186,24 @@ function SubjectFilter({
         }, t.label)))
       ]),
 
-      // Bookmark Toggle + Reset Filters
+      // Status Selector + Bookmark Toggle + Reset Filters
       React.createElement('div', {
         key: 'right-filter-pills',
         className: 'flex items-center gap-2 flex-wrap'
       }, [
+        setSelectedStatus && React.createElement('select', {
+          key: 'status-select',
+          value: selectedStatus,
+          onChange: (e) => setSelectedStatus(e.target.value),
+          'aria-label': 'กรองตามสถานะการเรียน',
+          className: 'px-2.5 py-1.5 rounded-xl text-xs font-heading font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none'
+        }, [
+          React.createElement('option', { value: 'all' }, 'สถานะ: ทั้งหมด'),
+          React.createElement('option', { value: 'unread' }, 'ยังไม่อ่าน'),
+          React.createElement('option', { value: 'read' }, 'อ่านแล้ว ✓'),
+          React.createElement('option', { value: 'unquizzed' }, 'ยังไม่ทำควิซ'),
+          React.createElement('option', { value: 'quizzed' }, 'ทำควิซแล้ว 🏆')
+        ]),
         setOnlyBookmarked && React.createElement('button', {
           key: 'bookmark-filter-btn',
           onClick: () => setOnlyBookmarked(!onlyBookmarked),
@@ -202,7 +217,7 @@ function SubjectFilter({
           React.createElement('span', null, `ที่บุ๊กมาร์ก (${bookmarkCount})`)
         ]),
 
-        onResetFilters && (selectedSubject !== 'all' || selectedSemester !== 'all' || selectedGrade !== 'all' || selectedTrack !== 'all' || onlyBookmarked) && React.createElement('button', {
+        onResetFilters && (selectedSubject !== 'all' || selectedSemester !== 'all' || selectedGrade !== 'all' || selectedTrack !== 'all' || selectedStatus !== 'all' || onlyBookmarked) && React.createElement('button', {
           key: 'reset-filter-pill',
           onClick: onResetFilters,
           className: 'px-3 py-1.5 rounded-xl text-xs font-heading font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900/50 flex items-center gap-1 transition-colors'

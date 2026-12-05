@@ -11,13 +11,17 @@ function QuizCenter({
 }) {
   const [selectedSubject, setSelectedSubject] = React.useState('all');
   const [selectedSemester, setSelectedSemester] = React.useState('all');
+  const [selectedGrade, setSelectedGrade] = React.useState('all');
+  const [selectedTrack, setSelectedTrack] = React.useState('all');
   const [searchTerm, setSearchTerm] = React.useState('');
 
   const filteredLessons = allLessons.filter(lesson => {
     const matchSubject = selectedSubject === 'all' || lesson.subject === selectedSubject;
     const matchSemester = selectedSemester === 'all' || lesson.semester === parseInt(selectedSemester, 10);
+    const matchGrade = selectedGrade === 'all' || (lesson.grade || 'm5') === selectedGrade;
+    const matchTrack = selectedTrack === 'all' || (lesson.track || 'elective') === selectedTrack;
     const matchSearch = !searchTerm || lesson.title.toLowerCase().includes(searchTerm.toLowerCase()) || lesson.subjectName.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchSubject && matchSemester && matchSearch;
+    return matchSubject && matchSemester && matchGrade && matchTrack && matchSearch;
   });
 
   const getSubjectColor = (subject) => {
@@ -46,10 +50,10 @@ function QuizCenter({
       ]),
       React.createElement('h2', {
         className: 'font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2'
-      }, 'คลังแบบทดสอบวิทยาศาสตร์ ม.5'),
+      }, 'คลังแบบทดสอบวิทยาศาสตร์ ม.ปลาย (ม.4–ม.6)'),
       React.createElement('p', {
         className: 'text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl font-light'
-      }, 'ฝึกทำแบบทดสอบปรนัย 4 ตัวเลือก ครบทั้ง 27 บทเรียน (รวม 135 ข้อ) พร้อมตรวจคะแนนและดูเฉลยอธิบายหลักวิชาการทันที บันทึกสถิติลงในเครื่องของคุณอัตโนมัติ')
+      }, `ฝึกทำแบบทดสอบปรนัย 4 ตัวเลือก ครบทั้ง ${allLessons.length} บทเรียน (รวม ${allQuizzes.length} ข้อ) ทั้งวิชาหลักและวิชาเพิ่มเติม พร้อมตรวจคะแนนและดูเฉลยละเอียดทันที`)
     ]),
 
     // Filters Bar
@@ -76,10 +80,31 @@ function QuizCenter({
         }`
       }, s.label))),
 
-      // Right filters: Semester & Search
+      // Right filters: Grade, Track, Semester & Search
       React.createElement('div', {
-        className: 'flex items-center gap-3 w-full md:w-auto justify-end'
+        className: 'flex flex-wrap items-center gap-2 w-full md:w-auto justify-end'
       }, [
+        React.createElement('select', {
+          key: 'grade-select',
+          value: selectedGrade,
+          onChange: (e) => setSelectedGrade(e.target.value),
+          className: 'px-3 py-2 rounded-xl text-xs sm:text-sm font-heading border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none'
+        }, [
+          React.createElement('option', { value: 'all' }, 'ทุกระดับชั้น'),
+          React.createElement('option', { value: 'm4' }, 'ม.4'),
+          React.createElement('option', { value: 'm5' }, 'ม.5'),
+          React.createElement('option', { value: 'm6' }, 'ม.6')
+        ]),
+        React.createElement('select', {
+          key: 'track-select',
+          value: selectedTrack,
+          onChange: (e) => setSelectedTrack(e.target.value),
+          className: 'px-3 py-2 rounded-xl text-xs sm:text-sm font-heading border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none'
+        }, [
+          React.createElement('option', { value: 'all' }, 'หลัก + เพิ่มเติม'),
+          React.createElement('option', { value: 'core' }, 'วิชาหลัก (พื้นฐาน)'),
+          React.createElement('option', { value: 'elective' }, 'วิชาเพิ่มเติม')
+        ]),
         React.createElement('select', {
           key: 'sem-select',
           value: selectedSemester,

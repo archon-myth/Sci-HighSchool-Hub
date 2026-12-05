@@ -64,12 +64,12 @@ function LessonCard({
       className: 'p-5 flex-1 flex flex-col justify-between'
     }, [
       React.createElement('div', { key: 'content-top' }, [
-        // Badges: Subject & Semester & Read status
+        // Badges: Subject, Grade, Track, Semester & Read status
         React.createElement('div', {
           className: 'flex items-center justify-between gap-2 mb-3'
         }, [
           React.createElement('div', {
-            className: 'flex items-center gap-1.5'
+            className: 'flex items-center gap-1.5 flex-wrap'
           }, [
             React.createElement('span', {
               className: `inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-heading font-medium border ${badge.bg}`
@@ -79,8 +79,16 @@ function LessonCard({
             ]),
 
             React.createElement('span', {
-              className: 'text-xs px-2 py-0.5 rounded-md font-mono font-medium bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
-            }, `เทอม ${lesson.semester}`)
+              className: 'text-[11px] px-2 py-0.5 rounded-md font-heading font-semibold bg-pink-50 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300 border border-pink-200/70 dark:border-pink-800/60'
+            }, lesson.grade === 'm4' ? 'ม.4' : lesson.grade === 'm6' ? 'ม.6' : 'ม.5'),
+
+            React.createElement('span', {
+              className: `text-[11px] px-2 py-0.5 rounded-md font-heading font-medium ${
+                lesson.track === 'core'
+                  ? 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60'
+                  : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
+              }`
+            }, lesson.track === 'core' ? 'หลัก' : 'เสริม')
           ]),
 
           // Read status indicator badge

@@ -53,7 +53,7 @@ function Hero({
         className: 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-50 to-sky-50 dark:from-pink-950/60 dark:to-sky-950/60 border border-pink-200/80 dark:border-pink-800/60 text-pink-700 dark:text-sky-300 text-xs sm:text-sm font-heading font-medium mb-5 shadow-xs'
       }, [
         React.createElement(Icons.Sparkles, { size: 16, className: 'text-pink-500 dark:text-pink-400' }),
-        React.createElement('span', null, 'หลักสูตรแกนกลาง สสวท. • ครบ 4 สาขาวิชา 27 บทเรียน')
+        React.createElement('span', null, `หลักสูตร สสวท. (Project 14 & SciMath) • ม.4–ม.6 หลัก+เสริม ${stats.totalLessons || 84} บทเรียน`)
       ]),
 
       // Main Headline
@@ -65,7 +65,7 @@ function Hero({
         React.createElement('span', {
           key: 'h-th',
           className: 'bg-gradient-to-r from-pink-600 via-fuchsia-500 to-sky-500 dark:from-pink-400 dark:via-fuchsia-400 dark:to-sky-400 bg-clip-text text-transparent block text-2xl sm:text-4xl lg:text-5xl font-bold'
-        }, 'ศูนย์รวมความรู้วิทยาศาสตร์ ม.5')
+        }, 'ศูนย์รวมความรู้วิทยาศาสตร์ ม.ปลาย (ม.4–ม.6)')
       ]),
 
       // Subtitle
@@ -140,7 +140,7 @@ function Hero({
           className: 'px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-heading font-medium text-sm sm:text-base border border-slate-300 dark:border-slate-700 transition-all flex items-center gap-2'
         }, [
           React.createElement(Icons.HelpCircle, { size: 18, className: 'text-amber-500' }),
-          React.createElement('span', null, 'ทำแบบทดสอบวัดระดับ (135 ข้อ)')
+          React.createElement('span', null, `ทำแบบทดสอบวัดระดับ (${(stats.totalLessons || 84) * 5} ข้อ)`)
         ])
       ]),
 
@@ -150,9 +150,9 @@ function Hero({
         className: 'grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto'
       }, [
         { label: 'สาขาวิชาหลัก', val: '4 วิชา', sub: 'ชีวะ เคมี ฟิสิกส์ โลกอวกาศ', icon: Icons.Atom, color: 'text-blue-600 dark:text-blue-400' },
-        { label: 'บทเรียนมาตรฐาน', val: '27 บท', sub: 'เนื้อหาครบ 2 ภาคเรียน', icon: Icons.BookOpen, color: 'text-emerald-600 dark:text-emerald-400' },
-        { label: 'คลังแบบทดสอบ', val: '135 ข้อ', sub: 'พร้อมเฉลยอธิบายละเอียด', icon: Icons.HelpCircle, color: 'text-purple-600 dark:text-purple-400' },
-        { label: 'หลักสูตรอ้างอิง', val: 'สสวท.', sub: 'ถูกต้องตามหลักวิชาการ', icon: Icons.Award, color: 'text-amber-600 dark:text-amber-400' }
+        { label: 'บทเรียนมาตรฐาน', val: `${stats.totalLessons || 84} บท`, sub: 'ม.4–ม.6 วิชาหลัก & เพิ่มเติม', icon: Icons.BookOpen, color: 'text-emerald-600 dark:text-emerald-400' },
+        { label: 'คลังแบบทดสอบ', val: `${(stats.totalLessons || 84) * 5} ข้อ`, sub: 'พร้อมเฉลยอธิบายละเอียด', icon: Icons.HelpCircle, color: 'text-purple-600 dark:text-purple-400' },
+        { label: 'หลักสูตรอ้างอิง', val: 'สสวท.', sub: 'Project 14 & SciMath', icon: Icons.Award, color: 'text-amber-600 dark:text-amber-400' }
       ].map((st, i) => React.createElement('div', {
         key: i,
         className: 'p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 shadow-xs flex items-center gap-3 text-left hover-lift'

@@ -1,13 +1,16 @@
 // ==========================================
-// ศูนย์รวมข้อมูลบทเรียนทั้งหมด (27 บทเรียน)
-// วิทยาศาสตร์ ม.5 ทั้ง 4 สาขาวิชา และ 2 ภาคเรียน
+// ศูนย์รวมข้อมูลบทเรียนทั้งหมด (ม.4–ม.6 หลัก + เพิ่มเติม)
+// อ้างอิงหลักสูตร สสวท. (Project 14 & SciMath)
 // ==========================================
 
 const allLessons = [
+  ...(typeof coreScienceLessons !== 'undefined' ? coreScienceLessons : (typeof window !== 'undefined' && window.CORE_SCIENCE_LESSONS ? window.CORE_SCIENCE_LESSONS : [])),
+  ...(typeof m4ElectiveLessons !== 'undefined' ? m4ElectiveLessons : (typeof window !== 'undefined' && window.M4_ELECTIVE_LESSONS ? window.M4_ELECTIVE_LESSONS : [])),
   ...(typeof biologyLessons !== 'undefined' ? biologyLessons : (typeof window !== 'undefined' && window.BIOLOGY_LESSONS ? window.BIOLOGY_LESSONS : [])),
   ...(typeof chemistryLessons !== 'undefined' ? chemistryLessons : (typeof window !== 'undefined' && window.CHEMISTRY_LESSONS ? window.CHEMISTRY_LESSONS : [])),
   ...(typeof physicsLessons !== 'undefined' ? physicsLessons : (typeof window !== 'undefined' && window.PHYSICS_LESSONS ? window.PHYSICS_LESSONS : [])),
-  ...(typeof earthSpaceLessons !== 'undefined' ? earthSpaceLessons : (typeof window !== 'undefined' && window.EARTH_SPACE_LESSONS ? window.EARTH_SPACE_LESSONS : []))
+  ...(typeof earthSpaceLessons !== 'undefined' ? earthSpaceLessons : (typeof window !== 'undefined' && window.EARTH_SPACE_LESSONS ? window.EARTH_SPACE_LESSONS : [])),
+  ...(typeof m6ElectiveLessons !== 'undefined' ? m6ElectiveLessons : (typeof window !== 'undefined' && window.M6_ELECTIVE_LESSONS ? window.M6_ELECTIVE_LESSONS : []))
 ];
 
 // Helper to get lesson by ID

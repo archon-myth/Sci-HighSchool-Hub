@@ -19,13 +19,19 @@ function SubjectFilter({
   onResetFilters
 }) {
   const [showMoreFilters, setShowMoreFilters] = React.useState(false);
+  const hubStats = (typeof window !== 'undefined' && typeof window.getHubStats === 'function') ? window.getHubStats() : null;
+  const sc = (hubStats && hubStats.subjectCounts) || { biology: 10, chemistry: 5, physics: 6, 'earth-space': 6 };
+  const totalAll = (hubStats && hubStats.totalLessons) || 84;
+  const t1Count = (hubStats && hubStats.term1Count) || 0;
+  const t2Count = (hubStats && hubStats.term2Count) || 0;
+
   const subjects = [
     {
       id: 'all',
       nameTh: 'ทุกสาขาวิชา',
       nameEn: 'All Science Fields',
       icon: Icons.Atom,
-      count: 27,
+      count: totalAll,
       colorClass: 'border-pink-400 bg-gradient-to-r from-pink-50 to-sky-50 text-pink-700 dark:from-pink-950/70 dark:to-sky-950/70 dark:text-sky-300 dark:border-pink-500',
       activeGradient: 'from-pink-500 to-sky-500 text-white'
     },
@@ -34,8 +40,7 @@ function SubjectFilter({
       nameTh: 'ชีววิทยา',
       nameEn: 'Biology',
       icon: Icons.Leaf,
-      count: 10,
-      badgeText: '10 บทเรียน',
+      count: sc.biology || 0,
       colorClass: 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-600',
       activeGradient: 'from-emerald-600 to-teal-700 text-white'
     },
@@ -44,8 +49,7 @@ function SubjectFilter({
       nameTh: 'เคมี',
       nameEn: 'Chemistry',
       icon: Icons.Flask,
-      count: 5,
-      badgeText: '5 บทเรียน',
+      count: sc.chemistry || 0,
       colorClass: 'border-purple-500 bg-purple-50 text-purple-800 dark:bg-purple-950/70 dark:text-purple-300 dark:border-purple-600',
       activeGradient: 'from-purple-600 to-indigo-700 text-white'
     },
@@ -54,8 +58,7 @@ function SubjectFilter({
       nameTh: 'ฟิสิกส์',
       nameEn: 'Physics',
       icon: Icons.Zap,
-      count: 6,
-      badgeText: '6 บทเรียน',
+      count: sc.physics || 0,
       colorClass: 'border-blue-500 bg-blue-50 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300 dark:border-blue-600',
       activeGradient: 'from-blue-600 to-cyan-700 text-white'
     },
@@ -64,8 +67,7 @@ function SubjectFilter({
       nameTh: 'โลก ดาราศาสตร์ และอวกาศ',
       nameEn: 'Earth, Astronomy & Space',
       icon: Icons.Globe,
-      count: 6,
-      badgeText: '6 บทเรียน',
+      count: sc['earth-space'] || 0,
       colorClass: 'border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-600',
       activeGradient: 'from-amber-600 to-rose-700 text-white'
     }
@@ -97,9 +99,9 @@ function SubjectFilter({
         key: 'semester-toggle-group',
         className: 'flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 self-start sm:self-auto'
       }, [
-        { id: 'all', label: 'ทั้งหมด (27 บท)' },
-        { id: '1', label: 'ภาคเรียนที่ 1 (13 บท)' },
-        { id: '2', label: 'ภาคเรียนที่ 2 (14 บท)' }
+        { id: 'all', label: `ทั้งหมด (${totalAll} บท)` },
+        { id: '1', label: `ภาคเรียนที่ 1 (${t1Count} บท)` },
+        { id: '2', label: `ภาคเรียนที่ 2 (${t2Count} บท)` }
       ].map(sem => {
         const isSelected = selectedSemester === sem.id;
         return React.createElement('button', {

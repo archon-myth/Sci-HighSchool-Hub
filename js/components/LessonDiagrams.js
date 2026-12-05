@@ -478,10 +478,10 @@
     }
 
     if (sub === 'earth-space') {
-      if (t.includes('เทคโนโลยีอวกาศ') || t.includes('มหาสมุทร')) return diagrams.orbits();
+      if (t.includes('เทคโนโลยีอวกาศ')) return diagrams.orbits();
       if (t.includes('ระบบสุริยะ') || t.includes('ทรงกลมฟ้า')) return diagrams.solarSystem();
       if (t.includes('โครงสร้างโลก') || t.includes('ธรณี') || t.includes('หิน') || t.includes('แผ่นดินไหว')) return diagrams.earthLayers();
-      if (t.includes('เมฆ') || t.includes('ภูมิอากาศ') || t.includes('อุตุนิยม') || t.includes('พลังงานของโลก') || t.includes('บรรยากาศ')) return diagrams.wind();
+      if (t.includes('เมฆ') || t.includes('ภูมิอากาศ') || t.includes('อุตุนิยม') || t.includes('พลังงานของโลก') || t.includes('บรรยากาศ') || t.includes('มหาสมุทร')) return diagrams.wind();
       return diagrams.stars();
     }
 

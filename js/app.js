@@ -58,6 +58,7 @@ function App() {
   const [modalLesson, setModalLesson] = React.useState(null);
   const [flashcardsLesson, setFlashcardsLesson] = React.useState(null);
   const [activeQuizLessonId, setActiveQuizLessonId] = React.useState(null);
+  const [customQuizSession, setCustomQuizSession] = React.useState(null);
   const [shareToast, setShareToast] = React.useState('');
   const [showShareGuide, setShowShareGuide] = React.useState(false);
 
@@ -320,7 +321,38 @@ function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [showShareGuide]);
 
-  const handleSaveQuizResult = (lessonId, result) => {
+  const handleSaveQuizResult = (lessonId, result, passedQuizzes) => {
+    if (lessonId === '__mistakes__') {
+      const resolvedIds = new Set(
+        (passedQuizzes || [])
+          .filter(q => !(result.wrongQuestionIds || []).includes(q.id))
+          .map(q => q.id)
+      );
+      if (resolvedIds.size > 0) {
+        setQuizScores(prev => {
+          const next = {};
+          Object.keys(prev).forEach(k => {
+            const entry = prev[k];
+            if (entry && Array.isArray(entry.wrongQuestionIds)) {
+              next[k] = Object.assign({}, entry, {
+                wrongQuestionIds: entry.wrongQuestionIds.filter(id => !resolvedIds.has(id))
+              });
+            } else {
+              next[k] = entry;
+            }
+          });
+          return next;
+        });
+      }
+      return;
+    }
+    if (lessonId === '__mock__') {
+      setQuizHistory(prev => ({
+        ...prev,
+        __mock__: [...(prev.__mock__ || []), result]
+      }));
+      return;
+    }
     setQuizScores(prev => ({
       ...prev,
       [lessonId]: result
@@ -395,12 +427,19 @@ function App() {
   };
 
   const handleStartQuiz = (lessonId) => {
+    setCustomQuizSession(null);
     setActiveQuizLessonId(lessonId);
     updateUrlHash(`quiz=${lessonId}`);
   };
 
+  const handleStartCustomQuiz = (session) => {
+    setActiveQuizLessonId(null);
+    setCustomQuizSession(session);
+  };
+
   const handleCloseQuiz = () => {
     setActiveQuizLessonId(null);
+    setCustomQuizSession(null);
     updateUrlHash(activeTab !== 'lessons' ? `tab=${activeTab}` : '');
   };
 
@@ -435,14 +474,18 @@ function App() {
     totalCount: allLessons.length
   };
 
-  // Active quiz session lesson and questions
-  const activeQuizLesson = activeQuizLessonId ? allLessons.find(l => l.id === activeQuizLessonId) : null;
+  // Active quiz session lesson and questions (normal or custom/mock/mistake review)
+  const activeQuizLesson = customQuizSession
+    ? customQuizSession.lesson
+    : (activeQuizLessonId ? allLessons.find(l => l.id === activeQuizLessonId) : null);
   const activeQuizQuestions = React.useMemo(() => {
+    if (customQuizSession) return customQuizSession.quizzes || [];
     if (activeQuizLessonId && typeof window.getQuizzesByLessonId === 'function') {
       return window.getQuizzesByLessonId(activeQuizLessonId);
     }
     return [];
-  }, [activeQuizLessonId]);
+  }, [customQuizSession, activeQuizLessonId]);
+  const activeQuizTimeLimit = customQuizSession ? (customQuizSession.timeLimitSeconds || 0) : 0;
 
   return React.createElement('div', {
     className: 'relative min-h-screen text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200'
@@ -568,7 +611,8 @@ function App() {
         allLessons,
         allQuizzes,
         quizScores,
-        onStartQuiz: handleStartQuiz
+        onStartQuiz: handleStartQuiz,
+        onStartCustomQuiz: handleStartCustomQuiz
       }),
 
       // View: Progress Dashboard
@@ -662,7 +706,8 @@ function App() {
       onClose: handleCloseQuiz,
       lesson: activeQuizLesson,
       quizzes: activeQuizQuestions,
-      onSaveQuizResult: handleSaveQuizResult
+      onSaveQuizResult: handleSaveQuizResult,
+      timeLimitSeconds: activeQuizTimeLimit
     }),
 
     // Share Toast Notification

@@ -8,11 +8,13 @@ function QuizActiveModal({
   onClose,
   lesson,
   quizzes,
-  onSaveQuizResult
+  onSaveQuizResult,
+  timeLimitSeconds
 }) {
   const [currentIdx, setCurrentIdx] = React.useState(0);
   const [selectedAnswers, setSelectedAnswers] = React.useState({});
   const [isSubmitted, setIsSubmitted] = React.useState(false);
+  const [remainingSeconds, setRemainingSeconds] = React.useState(timeLimitSeconds || 0);
   const bodyRef = React.useRef(null);
 
   // Reset state only when opening modal or switching to a different lesson
@@ -22,8 +24,9 @@ function QuizActiveModal({
     setCurrentIdx(0);
     setSelectedAnswers({});
     setIsSubmitted(false);
+    setRemainingSeconds(timeLimitSeconds || 0);
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
-  }, [lessonId, isOpen]);
+  }, [lessonId, isOpen, timeLimitSeconds]);
 
   // Close on Escape key
   React.useEffect(() => {
@@ -91,14 +94,43 @@ function QuizActiveModal({
         percentage,
         wrongQuestionIds,
         completedAt: new Date().toISOString()
-      });
+      }, quizzes);
     }
+  };
+
+  // Countdown timer for Timed Mock Exam
+  React.useEffect(() => {
+    if (!isOpen || !timeLimitSeconds || isSubmitted) return;
+    const timer = setInterval(() => {
+      setRemainingSeconds(prev => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [isOpen, timeLimitSeconds, isSubmitted]);
+
+  // Auto-submit when countdown hits 0
+  React.useEffect(() => {
+    if (isOpen && timeLimitSeconds > 0 && !isSubmitted && remainingSeconds === 0) {
+      handleSubmitQuiz();
+    }
+  }, [remainingSeconds, timeLimitSeconds, isOpen, isSubmitted]);
+
+  const formatTime = (sec) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
   const handleRetake = () => {
     setSelectedAnswers({});
     setIsSubmitted(false);
     setCurrentIdx(0);
+    setRemainingSeconds(timeLimitSeconds || 0);
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
   };
 
@@ -144,11 +176,22 @@ function QuizActiveModal({
           }, lesson ? `แบบทดสอบ: ${lesson.title}` : 'แบบทดสอบความรู้')
         ]),
 
-        React.createElement('button', {
-          onClick: onClose,
-          'aria-label': 'ปิด',
-          className: 'p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors'
-        }, React.createElement(Icons.X, { size: 20 }))
+        React.createElement('div', { className: 'flex items-center gap-2' }, [
+          timeLimitSeconds > 0 && !isSubmitted && React.createElement('span', {
+            key: 'timer-badge',
+            className: `px-2.5 py-1 rounded-xl font-mono text-xs sm:text-sm font-bold border ${
+              remainingSeconds <= 60
+                ? 'bg-rose-100 text-rose-700 border-rose-300 dark:bg-rose-950 dark:text-rose-300 animate-pulse'
+                : 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950 dark:text-amber-300'
+            }`
+          }, `⏱️ ${formatTime(remainingSeconds)}`),
+          React.createElement('button', {
+            key: 'close-btn',
+            onClick: onClose,
+            'aria-label': 'ปิด',
+            className: 'p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors'
+          }, React.createElement(Icons.X, { size: 20 }))
+        ])
       ]),
 
       // Body Area

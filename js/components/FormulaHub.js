@@ -11,6 +11,9 @@ function FormulaHub({
   const [selectedGrade, setSelectedGrade] = React.useState('all');
   const [searchQuery, setSearchQuery] = React.useState('');
   const [copiedKey, setCopiedKey] = React.useState('');
+  const [showConverter, setShowConverter] = React.useState(false);
+  const [convType, setConvType] = React.useState('temp');
+  const [convInput, setConvInput] = React.useState('25');
 
   const allFormulas = React.useMemo(() => {
     const items = [];
@@ -84,8 +87,80 @@ function FormulaHub({
       }, 'คลังสูตรวิทยาศาสตร์ ม.ปลาย'),
       React.createElement('p', {
         className: 'text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl font-light'
-      }, `รวบรวมสูตรและสมการสำคัญทั้งหมด ${allFormulas.length} สูตร ค้นหาได้จากชื่อสูตร สัญลักษณ์ตัวแปร (เช่น PV, pH, λ, ma) หรือชื่อบทเรียน`)
+      }, `รวบรวมสูตรและสมการสำคัญทั้งหมด ${allFormulas.length} สูตร ค้นหาได้จากชื่อสูตร สัญลักษณ์ตัวแปร (เช่น PV, pH, λ, ma) หรือชื่อบทเรียน`),
+      React.createElement('button', {
+        type: 'button',
+        onClick: () => setShowConverter(s => !s),
+        className: 'mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 dark:text-amber-200 border border-amber-300 dark:border-amber-800 transition-colors'
+      }, [
+        React.createElement(Icons.Sliders, { size: 15 }),
+        React.createElement('span', null, showConverter ? 'ซ่อนตัวช่วยแปลงหน่วย SI' : 'ตัวช่วยแปลงหน่วย SI ที่ออกสอบบ่อย')
+      ])
     ]),
+
+    // Quick SI Unit Converter
+    showConverter && (() => {
+      const val = parseFloat(convInput);
+      const valid = !isNaN(val);
+      const outputs = !valid ? [] : (
+        convType === 'temp' ? [
+          { label: `${val} °C → เคลวิน (K)`, value: `${(val + 273.15).toFixed(2)} K (ใช้ ${val + 273} K ในข้อสอบ)` },
+          { label: `${val} K → องศาเซลเซียส (°C)`, value: `${(val - 273.15).toFixed(2)} °C` }
+        ] : convType === 'speed' ? [
+          { label: `${val} km/h → m/s (× 5/18)`, value: `${(val * 5 / 18).toFixed(3)} m/s` },
+          { label: `${val} m/s → km/h (× 18/5)`, value: `${(val * 18 / 5).toFixed(2)} km/h` }
+        ] : convType === 'volume' ? [
+          { label: `${val} cm³ (mL) → dm³ (L)`, value: `${(val / 1000).toFixed(4)} dm³ (L)` },
+          { label: `${val} dm³ (L) → m³`, value: `${(val / 1000).toFixed(4)} m³` }
+        ] : convType === 'pressure' ? [
+          { label: `${val} atm → kPa`, value: `${(val * 101.325).toFixed(2)} kPa` },
+          { label: `${val} atm → mmHg (torr)`, value: `${(val * 760).toFixed(1)} mmHg` }
+        ] : [
+          { label: `${val} cm → m`, value: `${(val / 100).toFixed(4)} m` },
+          { label: `${val} mm → m`, value: `${(val / 1000).toFixed(5)} m` }
+        ]
+      );
+      return React.createElement('div', {
+        key: 'fh-converter',
+        className: 'p-4 sm:p-5 rounded-2xl bg-amber-50/70 dark:bg-slate-800 border border-amber-200 dark:border-amber-800/60 mb-6 space-y-3 animate-fade-in'
+      }, [
+        React.createElement('div', { key: 'c-top', className: 'flex flex-wrap items-center gap-2 justify-between' }, [
+          React.createElement('span', { className: 'font-heading font-bold text-sm text-amber-900 dark:text-amber-300' }, '⚡ Quick SI Unit Converter (ลดพลาดเรื่องหน่วย)'),
+          React.createElement('div', { className: 'flex flex-wrap gap-1.5' }, [
+            ['temp', 'อุณหภูมิ (°C/K)'],
+            ['speed', 'ความเร็ว (km/h↔m/s)'],
+            ['volume', 'ปริมาตร (mL/L/m³)'],
+            ['pressure', 'ความดัน (atm/kPa)'],
+            ['length', 'ความยาว (mm/cm/m)']
+          ].map(([k, lbl]) => React.createElement('button', {
+            key: k,
+            type: 'button',
+            onClick: () => setConvType(k),
+            className: `px-2.5 py-1 rounded-lg text-xs font-heading font-medium border ${
+              convType === k ? 'bg-amber-500 text-white border-amber-500' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+            }`
+          }, lbl)))
+        ]),
+        React.createElement('div', { key: 'c-body', className: 'flex flex-col sm:flex-row items-stretch sm:items-center gap-3' }, [
+          React.createElement('input', {
+            type: 'number',
+            value: convInput,
+            onChange: (e) => setConvInput(e.target.value),
+            placeholder: 'กรอกตัวเลข...',
+            className: 'w-full sm:w-40 px-3 py-2 rounded-xl border border-amber-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm font-mono text-slate-900 dark:text-white focus:outline-none'
+          }),
+          React.createElement('div', { className: 'flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2' },
+            outputs.map((o, i) => React.createElement('div', {
+              key: i,
+              className: 'px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-slate-700 text-xs'
+            }, [
+              React.createElement('div', { className: 'text-slate-500 dark:text-slate-400' }, o.label),
+              React.createElement('div', { className: 'font-mono font-bold text-sm text-amber-700 dark:text-amber-300' }, o.value)
+            ]))
+          )
+        ])
+      ]);
+    })(),
 
     // Filter & Search Bar
     React.createElement('div', {

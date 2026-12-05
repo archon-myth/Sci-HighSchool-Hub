@@ -1,0 +1,245 @@
+// ==========================================
+// LessonDiagrams Component
+// Crisp, theme-aware Inline SVG Educational Diagrams
+// ==========================================
+
+(function () {
+  function svgBox(title, subtitle, viewBox, children) {
+    return React.createElement('div', {
+      className: 'my-4 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700'
+    }, [
+      React.createElement('div', { key: 'hdr', className: 'flex items-center justify-between gap-2 mb-3' }, [
+        React.createElement('div', null, [
+          React.createElement('div', { className: 'font-heading font-bold text-sm text-slate-900 dark:text-white' }, `📊 แผนภาพประกอบ: ${title}`),
+          subtitle && React.createElement('div', { className: 'text-xs text-slate-500 dark:text-slate-400' }, subtitle)
+        ]),
+        React.createElement('span', {
+          className: 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300'
+        }, 'SVG Diagram')
+      ]),
+      React.createElement('div', { key: 'wrap', className: 'w-full overflow-x-auto flex justify-center' },
+        React.createElement('svg', {
+          viewBox: viewBox || '0 0 600 220',
+          className: 'w-full max-w-[560px] h-auto text-slate-700 dark:text-slate-200',
+          role: 'img',
+          'aria-label': title
+        }, children)
+      )
+    ]);
+  }
+
+  function txt(x, y, text, opts) {
+    return React.createElement('text', Object.assign({
+      x, y,
+      fill: 'currentColor',
+      fontSize: 12,
+      fontFamily: 'system-ui, sans-serif',
+      textAnchor: 'middle'
+    }, opts || {}), text);
+  }
+
+  function getDiagramConfig(lesson) {
+    if (!lesson) return null;
+    const id = (lesson.id || '').toLowerCase();
+    const title = (lesson.title || '').toLowerCase();
+    const tags = (lesson.tags || []).join(' ').toLowerCase();
+    const text = `${id} ${title} ${tags}`;
+
+    // 1. Physics: SHM / Waves / Sound / Light
+    if (text.includes('shm') || text.includes('ฮาร์มอนิก')) {
+      return {
+        title: 'การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย (SHM)',
+        subtitle: 'เปรียบเทียบตำแหน่งสมดุล (v max, a = 0) กับจุดปลายสุด (v = 0, a max)',
+        render: () => svgBox('การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย (SHM)', 'v สูงสุดที่สมดุล | a และ F สูงสุดที่ปลายสุด (x = ±A)', '0 0 600 210', [
+          React.createElement('line', { key: 'ax', x1: 60, y1: 120, x2: 540, y2: 120, stroke: 'currentColor', strokeWidth: 2, strokeDasharray: '5 4', opacity: 0.4 }),
+          React.createElement('line', { key: 'eq', x1: 300, y1: 35, x2: 300, y2: 185, stroke: '#10b981', strokeWidth: 2 }),
+          React.createElement('circle', { key: 'c1', cx: 110, cy: 120, r: 22, fill: '#f43f5e', fillOpacity: 0.2, stroke: '#f43f5e', strokeWidth: 2.5 }),
+          React.createElement('circle', { key: 'c2', cx: 300, cy: 120, r: 22, fill: '#10b981', fillOpacity: 0.25, stroke: '#10b981', strokeWidth: 2.5 }),
+          React.createElement('circle', { key: 'c3', cx: 490, cy: 120, r: 22, fill: '#f43f5e', fillOpacity: 0.2, stroke: '#f43f5e', strokeWidth: 2.5 }),
+          txt(110, 82, 'x = -A (ปลายซ้าย)', { fill: '#f43f5e', fontWeight: 'bold' }),
+          txt(110, 162, 'v = 0 | a, F ดึงกลับสูงสุด', { fontSize: 11 }),
+          txt(300, 26, 'x = 0 (จุดสมดุล)', { fill: '#10b981', fontWeight: 'bold' }),
+          txt(300, 200, 'v สูงสุด (ωA) | a = 0, F = 0', { fontSize: 11, fill: '#10b981' }),
+          txt(490, 82, 'x = +A (ปลายขวา)', { fill: '#f43f5e', fontWeight: 'bold' }),
+          txt(490, 162, 'v = 0 | a, F ดึงกลับสูงสุด', { fontSize: 11 })
+        ])
+      };
+    }
+
+    if (text.includes('คลื่น') || text.includes('wave') || text.includes('เสียง') || text.includes('แสง') || text.includes('สเนลล์')) {
+      return {
+        title: 'องค์ประกอบของคลื่นและการหักเห (Wave & Snell’s Law)',
+        subtitle: 'λ = ระยะห่างระหว่างสันคลื่นถึงสันคลื่น, A = แอมพลิจูด (แปรผันกับพลังงาน)',
+        render: () => svgBox('องค์ประกอบของคลื่น (Wave Anatomy)', 'v = fλ | แอมพลิจูดบอกพลังงาน ความถี่กำหนดระดับเสียง/สี', '0 0 600 210', [
+          React.createElement('line', { key: 'axis', x1: 40, y1: 110, x2: 560, y2: 110, stroke: 'currentColor', strokeWidth: 1.5, opacity: 0.4 }),
+          React.createElement('path', {
+            key: 'sin',
+            d: 'M 50 110 Q 100 30, 150 110 T 250 110 T 350 110 T 450 110 T 550 110',
+            fill: 'none', stroke: '#0ea5e9', strokeWidth: 3.5
+          }),
+          React.createElement('line', { key: 'amp', x1: 100, y1: 70, x2: 100, y2: 110, stroke: '#ec4899', strokeWidth: 2 }),
+          React.createElement('line', { key: 'lam', x1: 100, y1: 50, x2: 300, y2: 50, stroke: '#10b981', strokeWidth: 2 }),
+          React.createElement('circle', { key: 'p1', cx: 100, cy: 70, r: 4, fill: '#10b981' }),
+          React.createElement('circle', { key: 'p2', cx: 300, cy: 70, r: 4, fill: '#10b981' }),
+          txt(200, 42, 'ความยาวคลื่น (λ)', { fill: '#10b981', fontWeight: 'bold' }),
+          txt(138, 95, 'A (แอมพลิจูด)', { fill: '#ec4899', fontSize: 11, fontWeight: 'bold' }),
+          txt(200, 175, 'ท้องคลื่น (Trough)', { fontSize: 11 }),
+          txt(400, 175, 'สันคลื่น (Crest) ↔ 1 คาบเวลา T', { fontSize: 11 })
+        ])
+      };
+    }
+
+    // 2. Physics: Force / Newton / Motion / Projectile
+    if (text.includes('นิวตัน') || text.includes('แรง') || text.includes('สมดุล') || text.includes('แนวโค้ง') || text.includes('โมเมนตัม') || text.includes('งาน')) {
+      return {
+        title: 'แผนภาพวัตถุอิสระ (Free-Body Diagram) และแรงบนพื้นเอียง',
+        subtitle: 'เทคนิคแตกเวกเตอร์ mg เป็น mg sinθ (ตามพื้นเอียง) และ mg cosθ (ตั้งฉากพื้น)',
+        render: () => svgBox('Free-Body Diagram บนพื้นเอียงมุม θ', 'N = mg cosθ | แรงดึงลงตามแนวเอียง = mg sinθ', '0 0 600 220', [
+          React.createElement('polygon', { key: 'ramp', points: '120,185 480,185 480,65', fill: '#64748b', fillOpacity: 0.15, stroke: '#64748b', strokeWidth: 2 }),
+          React.createElement('rect', { key: 'box', x: 270, y: 88, width: 52, height: 34, rx: 4, transform: 'rotate(-18.4 296 105)', fill: '#0ea5e9', fillOpacity: 0.25, stroke: '#0ea5e9', strokeWidth: 2.5 }),
+          React.createElement('line', { key: 'mg', x1: 296, y1: 105, x2: 296, y2: 175, stroke: '#f43f5e', strokeWidth: 2.5 }),
+          React.createElement('line', { key: 'nvec', x1: 296, y1: 105, x2: 276, y2: 45, stroke: '#10b981', strokeWidth: 2.5 }),
+          React.createElement('line', { key: 'fvec', x1: 296, y1: 105, x2: 356, y2: 85, stroke: '#f59e0b', strokeWidth: 2.5 }),
+          txt(296, 195, 'mg (ดิ่งลงสู่ศูนย์กลางโลกเสมอ)', { fill: '#f43f5e', fontWeight: 'bold', fontSize: 11 }),
+          txt(255, 36, 'N = mg cosθ', { fill: '#10b981', fontWeight: 'bold', fontSize: 11 }),
+          txt(385, 78, 'แรงเสียดทาน f = μN', { fill: '#f59e0b', fontWeight: 'bold', fontSize: 11 }),
+          txt(165, 176, 'θ', { fontWeight: 'bold', fontSize: 13 })
+        ])
+      };
+    }
+
+    // 3. Physics: Electricity & Circuits
+    if (text.includes('ไฟฟ้า') || text.includes('โอห์ม') || text.includes('วงจร') || text.includes('แม่เหล็ก')) {
+      return {
+        title: 'การต่อตัวต้านทานแบบอนุกรม vs ขนาน (V = IR)',
+        subtitle: 'อนุกรม: กระแส I เท่ากันทุกตัว | ขนาน: ความต่างศักย์ V เท่ากันทุกกิ่ง',
+        render: () => svgBox('เปรียบเทียบวงจรอนุกรมและขนาน', 'อนุกรม: R รวม = R1 + R2 | ขนาน: 1/R รวม = 1/R1 + 1/R2', '0 0 600 210', [
+          // Series left
+          React.createElement('rect', { key: 'sbox', x: 35, y: 20, width: 245, height: 165, rx: 14, fill: 'none', stroke: '#0ea5e9', strokeWidth: 2 }),
+          txt(157, 44, 'อนุกรม (Series): I เท่า, V แบ่ง', { fill: '#0ea5e9', fontWeight: 'bold' }),
+          React.createElement('line', { key: 'sl', x1: 65, y1: 105, x2: 250, y2: 105, stroke: 'currentColor', strokeWidth: 2.5 }),
+          React.createElement('rect', { key: 'r1', x: 95, y: 92, width: 48, height: 26, rx: 4, fill: '#f59e0b', fillOpacity: 0.25, stroke: '#f59e0b', strokeWidth: 2 }),
+          React.createElement('rect', { key: 'r2', x: 175, y: 92, width: 48, height: 26, rx: 4, fill: '#f59e0b', fillOpacity: 0.25, stroke: '#f59e0b', strokeWidth: 2 }),
+          txt(119, 109, 'R₁', { fontWeight: 'bold' }),
+          txt(199, 109, 'R₂', { fontWeight: 'bold' }),
+          txt(157, 155, 'I รวม = I₁ = I₂ | R รวมมากขี้น', { fontSize: 11 }),
+          // Parallel right
+          React.createElement('rect', { key: 'pbox', x: 315, y: 20, width: 250, height: 165, rx: 14, fill: 'none', stroke: '#ec4899', strokeWidth: 2 }),
+          txt(440, 44, 'ขนาน (Parallel): V เท่า, I แบ่ง', { fill: '#ec4899', fontWeight: 'bold' }),
+          React.createElement('rect', { key: 'ploop', x: 380, y: 78, width: 120, height: 54, fill: 'none', stroke: 'currentColor', strokeWidth: 2.5 }),
+          React.createElement('line', { key: 'pin', x1: 345, y1: 105, x2: 380, y2: 105, stroke: 'currentColor', strokeWidth: 2.5 }),
+          React.createElement('line', { key: 'pout', x1: 500, y1: 105, x2: 535, y2: 105, stroke: 'currentColor', strokeWidth: 2.5 }),
+          React.createElement('rect', { key: 'pr1', x: 416, y: 66, width: 48, height: 24, rx: 4, fill: '#10b981', fillOpacity: 0.25, stroke: '#10b981', strokeWidth: 2 }),
+          React.createElement('rect', { key: 'pr2', x: 416, y: 120, width: 48, height: 24, rx: 4, fill: '#10b981', fillOpacity: 0.25, stroke: '#10b981', strokeWidth: 2 }),
+          txt(440, 82, 'R₁', { fontWeight: 'bold' }),
+          txt(440, 136, 'R₂', { fontWeight: 'bold' }),
+          txt(440, 165, 'V รวม = V₁ = V₂ | R รวมน้อยลง', { fontSize: 11 })
+        ])
+      };
+    }
+
+    // 4. Chemistry: Electrochemistry / Acid-Base / Rate / Gas
+    if (text.includes('เคมีไฟฟ้า') || text.includes('กัลวานิก') || text.includes('อิเล็กโทรไลต์')) {
+      return {
+        title: 'หลักการจำขั้วเซลล์เคมีไฟฟ้า (AN OX • RED CAT)',
+        subtitle: 'Anode เกิด Oxidation (จ่าย e⁻) เสมอ | Cathode เกิด Reduction (รับ e⁻) เสมอ',
+        render: () => svgBox('เซลล์กัลวานิก: e⁻ ไหลจาก Anode (−) → Cathode (+)', 'สะพานเกลือ (Salt Bridge) รักษาสมดุลไอออนให้วงจรครบ', '0 0 600 210', [
+          React.createElement('rect', { key: 'b1', x: 80, y: 65, width: 140, height: 110, rx: 10, fill: '#0ea5e9', fillOpacity: 0.12, stroke: '#0ea5e9', strokeWidth: 2 }),
+          React.createElement('rect', { key: 'b2', x: 380, y: 65, width: 140, height: 110, rx: 10, fill: '#10b981', fillOpacity: 0.12, stroke: '#10b981', strokeWidth: 2 }),
+          React.createElement('path', { key: 'sb', d: 'M 190 100 L 190 50 L 410 50 L 410 100', fill: 'none', stroke: '#f59e0b', strokeWidth: 8, strokeLinecap: 'round', opacity: 0.65 }),
+          React.createElement('line', { key: 'wire', x1: 125, y1: 75, x2: 475, y2: 75, stroke: '#ec4899', strokeWidth: 2.5 }),
+          React.createElement('rect', { key: 'el1', x: 115, y: 75, width: 20, height: 75, fill: '#64748b' }),
+          React.createElement('rect', { key: 'el2', x: 465, y: 75, width: 20, height: 75, fill: '#b45309' }),
+          txt(300, 38, 'สะพานเกลือ (Salt Bridge)', { fill: '#d97706', fontWeight: 'bold', fontSize: 11 }),
+          txt(300, 70, 'e⁻ ไหลจาก Anode ──▶ Cathode', { fill: '#ec4899', fontWeight: 'bold' }),
+          txt(150, 195, 'Anode (−): จ่าย e⁻ (Oxidation)', { fill: '#0ea5e9', fontWeight: 'bold', fontSize: 11 }),
+          txt(450, 195, 'Cathode (+): รับ e⁻ (Reduction)', { fill: '#10b981', fontWeight: 'bold', fontSize: 11 })
+        ])
+      };
+    }
+
+    if (text.includes('กรด') || text.includes('เบส') || text.includes('ph')) {
+      return {
+        title: 'สเกลวัดค่าความเป็นกรด-เบส (pH Scale ที่ 25 °C)',
+        subtitle: 'ทุกๆ pH ที่เปลี่ยน 1 หน่วย ความเข้มข้น [H⁺] จะเปลี่ยน 10 เท่า',
+        render: () => svgBox('pH Scale (0 – 14) ที่ 25 °C', 'pH + pOH = 14 | [H⁺][OH⁻] = 10⁻¹⁴', '0 0 600 160', [
+          React.createElement('defs', { key: 'defs' }, React.createElement('linearGradient', { id: 'phGrad', x1: '0%', y1: '0%', x2: '100%', y2: '0%' }, [
+            React.createElement('stop', { key: 's1', offset: '0%', stopColor: '#ef4444' }),
+            React.createElement('stop', { key: 's2', offset: '50%', stopColor: '#10b981' }),
+            React.createElement('stop', { key: 's3', offset: '100%', stopColor: '#3b82f6' })
+          ])),
+          React.createElement('rect', { key: 'bar', x: 50, y: 55, width: 500, height: 28, rx: 14, fill: 'url(#phGrad)' }),
+          txt(85, 42, 'กรดแก่ (pH 0–2)', { fill: '#ef4444', fontWeight: 'bold', fontSize: 11 }),
+          txt(300, 42, 'กลาง (pH = 7)', { fill: '#10b981', fontWeight: 'bold', fontSize: 12 }),
+          txt(515, 42, 'เบสแก่ (pH 12–14)', { fill: '#3b82f6', fontWeight: 'bold', fontSize: 11 }),
+          txt(70, 112, 'น้ำส้มสายชู (~2.5)', { fontSize: 11 }),
+          txt(300, 112, 'น้ำบริสุทธิ์ (7.0)', { fontSize: 11 }),
+          txt(510, 112, 'สบู่/โซดาไฟ (~11–13)', { fontSize: 11 })
+        ])
+      };
+    }
+
+    // 5. Biology: Cell / Genetics / Plants / Body systems
+    if (text.includes('เซลล์') || text.includes('พันธุ') || text.includes('dna') || text.includes('ไมโทซิส') || text.includes('ไมโอซิส')) {
+      return {
+        title: 'เปรียบเทียบการแบ่งเซลล์: Mitosis vs Meiosis',
+        subtitle: 'Mitosis = ร่างกาย (2n → 2n เท่าเดิม) | Meiosis = เซลล์สืบพันธุ์ (2n → n ลดครึ่ง)',
+        render: () => svgBox('Mitosis (2 เซลล์เหมือนเดิม) vs Meiosis (4 เซลล์โครโมโซมครึ่งหนึ่ง)', 'Mitosis รักษา 2n เพื่อเจริญเติบโต | Meiosis ลดเหลือ n เพื่อสร้างอสุจิ/ไข่', '0 0 600 200', [
+          React.createElement('rect', { key: 'm1', x: 30, y: 20, width: 255, height: 160, rx: 14, fill: '#10b981', fillOpacity: 0.08, stroke: '#10b981', strokeWidth: 2 }),
+          txt(157, 45, 'Mitosis (เซลล์ร่างกาย)', { fill: '#10b981', fontWeight: 'bold' }),
+          React.createElement('circle', { key: 'mc0', cx: 80, cy: 105, r: 22, fill: '#10b981', fillOpacity: 0.25, stroke: '#10b981', strokeWidth: 2 }),
+          txt(80, 109, '2n', { fontWeight: 'bold' }),
+          txt(135, 109, '──▶', { fontWeight: 'bold' }),
+          React.createElement('circle', { key: 'mc1', cx: 200, cy: 82, r: 17, fill: '#10b981', fillOpacity: 0.25, stroke: '#10b981', strokeWidth: 2 }),
+          React.createElement('circle', { key: 'mc2', cx: 200, cy: 128, r: 17, fill: '#10b981', fillOpacity: 0.25, stroke: '#10b981', strokeWidth: 2 }),
+          txt(200, 86, '2n', { fontSize: 11, fontWeight: 'bold' }),
+          txt(200, 132, '2n', { fontSize: 11, fontWeight: 'bold' }),
+          txt(157, 165, 'ได้ 2 เซลล์ พันธุกรรมเหมือนเดิม 100%', { fontSize: 11 }),
+
+          React.createElement('rect', { key: 'm2', x: 315, y: 20, width: 255, height: 160, rx: 14, fill: '#8b5cf6', fillOpacity: 0.08, stroke: '#8b5cf6', strokeWidth: 2 }),
+          txt(442, 45, 'Meiosis (เซลล์สืบพันธุ์)', { fill: '#8b5cf6', fontWeight: 'bold' }),
+          React.createElement('circle', { key: 'nc0', cx: 365, cy: 105, r: 22, fill: '#8b5cf6', fillOpacity: 0.25, stroke: '#8b5cf6', strokeWidth: 2 }),
+          txt(365, 109, '2n', { fontWeight: 'bold' }),
+          txt(418, 109, '──▶', { fontWeight: 'bold' }),
+          React.createElement('circle', { key: 'nc1', cx: 480, cy: 74, r: 13, fill: '#8b5cf6', fillOpacity: 0.25, stroke: '#8b5cf6', strokeWidth: 2 }),
+          React.createElement('circle', { key: 'nc2', cx: 522, cy: 74, r: 13, fill: '#8b5cf6', fillOpacity: 0.25, stroke: '#8b5cf6', strokeWidth: 2 }),
+          React.createElement('circle', { key: 'nc3', cx: 480, cy: 128, r: 13, fill: '#8b5cf6', fillOpacity: 0.25, stroke: '#8b5cf6', strokeWidth: 2 }),
+          React.createElement('circle', { key: 'nc4', cx: 522, cy: 128, r: 13, fill: '#8b5cf6', fillOpacity: 0.25, stroke: '#8b5cf6', strokeWidth: 2 }),
+          txt(480, 78, 'n', { fontSize: 11, fontWeight: 'bold' }),
+          txt(522, 78, 'n', { fontSize: 11, fontWeight: 'bold' }),
+          txt(480, 132, 'n', { fontSize: 11, fontWeight: 'bold' }),
+          txt(522, 132, 'n', { fontSize: 11, fontWeight: 'bold' }),
+          txt(442, 165, 'ได้ 4 เซลล์ ลดครึ่งเหลือ n + Crossing over', { fontSize: 11 })
+        ])
+      };
+    }
+
+    // 6. Earth & Space: Weather / Atmosphere / Plate Tectonics
+    if (text.includes('อุตุนิยม') || text.includes('เมฆ') || text.includes('บรรยากาศ') || text.includes('ภูมิอากาศ')) {
+      return {
+        title: 'ทิศทางลมในหย่อมความกดอากาศ (ซีกโลกเหนือ)',
+        subtitle: 'จำง่ายๆ: L (ต่ำ) = ทวนเข็ม พัดเข้า ฝนตก | H (สูง) = ตามเข็ม พัดออก ฟ้าใส',
+        render: () => svgBox('ระบบลมซีกโลกเหนือ: Low (L) vs High (H)', 'L อากาศยกตัวเกิดเมฆฝน | H อากาศจมตัวท้องฟ้าแจ่มใส', '0 0 600 195', [
+          React.createElement('circle', { key: 'lc', cx: 165, cy: 95, r: 58, fill: '#0ea5e9', fillOpacity: 0.14, stroke: '#0ea5e9', strokeWidth: 2.5, strokeDasharray: '6 4' }),
+          txt(165, 103, 'L', { fontSize: 28, fontWeight: 'bold', fill: '#0ea5e9' }),
+          txt(165, 176, 'ทวนเข็มนาฬิกา • พัดเข้า • อากาศยกตัว (เมฆ/ฝน)', { fontSize: 11, fill: '#0ea5e9', fontWeight: 'bold' }),
+          React.createElement('circle', { key: 'hc', cx: 435, cy: 95, r: 58, fill: '#f59e0b', fillOpacity: 0.14, stroke: '#f59e0b', strokeWidth: 2.5 }),
+          txt(435, 103, 'H', { fontSize: 28, fontWeight: 'bold', fill: '#f59e0b' }),
+          txt(435, 176, 'ตามเข็มนาฬิกา • พัดออก • อากาศจมตัว (ฟ้าใส)', { fontSize: 11, fill: '#d97706', fontWeight: 'bold' })
+        ])
+      };
+    }
+
+    return null;
+  }
+
+  function LessonDiagrams({ lesson }) {
+    const cfg = getDiagramConfig(lesson);
+    if (!cfg) return null;
+    return cfg.render();
+  }
+
+  if (typeof window !== 'undefined') {
+    window.LessonDiagrams = LessonDiagrams;
+  }
+})();

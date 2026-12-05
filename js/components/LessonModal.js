@@ -407,7 +407,8 @@ function LessonModal({
           ]),
           React.createElement('div', {
             className: 'prose-science bg-white dark:bg-slate-800/40 p-5 sm:p-6 rounded-2xl border border-pink-100 dark:border-slate-700/80 leading-relaxed text-sm sm:text-base'
-          }, window.RichText ? window.RichText.block(lesson.keyContent) : lesson.keyContent)
+          }, window.RichText ? window.RichText.block(lesson.keyContent) : lesson.keyContent),
+          window.LessonDiagrams && React.createElement(window.LessonDiagrams, { lesson })
         ]),
 
         // 4. คำศัพท์ทางวิทยาศาสตร์ (Vocabulary)

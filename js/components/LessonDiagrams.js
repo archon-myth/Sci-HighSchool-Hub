@@ -361,6 +361,83 @@
       txt(250, 88, 'MEO (~20,200 km): ดาวเทียมนำทาง GPS / Galileo', { textAnchor: 'start', fontSize: 11, fill: '#8b5cf6', fontWeight: 'bold' }),
       txt(250, 128, 'GEO (~35,786 km): ดาวเทียมค้างฟ้า (Thaicom, Himawari)', { textAnchor: 'start', fontSize: 11, fill: '#d97706', fontWeight: 'bold' }),
       txt(250, 162, '• การหมุนเวียนโลก: แรงคอริออลิสเบนลมซีกโลกเหนือไปทางขวา', { textAnchor: 'start', fontSize: 11 })
+    ]),
+
+    atomicNuclear: () => svgBox('แบบจำลองอะตอมและกราฟครึ่งชีวิต (Half-Life: T½)', 'N = N₀(½)ⁿ โดย n = t / T½ | พลังงานโฟตอน E = hf = hc/λ', '0 0 600 195', [
+      // Left: Bohr Atom
+      React.createElement('circle', { key: 'n2', cx: 130, cy: 95, r: 58, fill: 'none', stroke: '#8b5cf6', strokeWidth: 1.5, strokeDasharray: '4 3' }),
+      React.createElement('circle', { key: 'n1', cx: 130, cy: 95, r: 34, fill: 'none', stroke: '#0ea5e9', strokeWidth: 1.5 }),
+      React.createElement('circle', { key: 'nuc', cx: 130, cy: 95, r: 12, fill: '#ef4444', fillOpacity: 0.7 }),
+      React.createElement('circle', { key: 'el', cx: 188, cy: 95, r: 5, fill: '#f59e0b' }),
+      txt(130, 175, 'ระดับชั้นพลังงาน n=1, 2 (คายโฟตอนเมื่อลดชั้น)', { fontSize: 10, fill: '#8b5cf6', fontWeight: 'bold' }),
+      // Right: Half-life decay curve
+      React.createElement('line', { key: 'hy', x1: 310, y1: 30, x2: 310, y2: 150, stroke: 'currentColor', strokeWidth: 2 }),
+      React.createElement('line', { key: 'hx', x1: 310, y1: 150, x2: 550, y2: 150, stroke: 'currentColor', strokeWidth: 2 }),
+      React.createElement('path', { key: 'hcurve', d: 'M 315 40 Q 370 115, 535 142', fill: 'none', stroke: '#10b981', strokeWidth: 3 }),
+      React.createElement('circle', { key: 'pt0', cx: 315, cy: 40, r: 4, fill: '#ef4444' }),
+      React.createElement('circle', { key: 'pt1', cx: 380, cy: 95, r: 4, fill: '#f59e0b' }),
+      React.createElement('circle', { key: 'pt2', cx: 445, cy: 123, r: 4, fill: '#10b981' }),
+      txt(342, 42, 'N₀', { fontSize: 11, fontWeight: 'bold' }),
+      txt(395, 86, '½ N₀ (1 T½)', { fontSize: 10, fill: '#f59e0b', fontWeight: 'bold' }),
+      txt(460, 114, '¼ N₀ (2 T½)', { fontSize: 10, fill: '#10b981', fontWeight: 'bold' }),
+      txt(430, 175, 'กราฟการสลายตัวกัมมันตรังสี (ลดลงครึ่งหนึ่งทุก T½)', { fontSize: 10, fill: '#10b981', fontWeight: 'bold' })
+    ]),
+
+    opticsRay: () => svgBox('กฎการหักเหของสเนลล์และทางเดินแสงผ่านเลนส์นูน', 'n₁ sinθ₁ = n₂ sinθ₂ | สูตรเลนส์: 1/f = 1/s + 1/s\'', '0 0 600 185', [
+      React.createElement('line', { key: 'oa', x1: 40, y1: 95, x2: 560, y2: 95, stroke: 'currentColor', strokeWidth: 1.5, strokeDasharray: '4 4', opacity: 0.5 }),
+      React.createElement('ellipse', { key: 'lens', cx: 300, cy: 95, rx: 14, ry: 68, fill: '#0ea5e9', fillOpacity: 0.2, stroke: '#0ea5e9', strokeWidth: 2.5 }),
+      React.createElement('line', { key: 'obj', x1: 140, y1: 95, x2: 140, y2: 50, stroke: '#f43f5e', strokeWidth: 3 }),
+      React.createElement('polyline', { key: 'ray1', points: '140,50 300,50 460,140', fill: 'none', stroke: '#f59e0b', strokeWidth: 2 }),
+      React.createElement('line', { key: 'ray2', x1: 140, y1: 50, x2: 460, y2: 140, stroke: '#10b981', strokeWidth: 2 }),
+      React.createElement('line', { key: 'img', x1: 460, y1: 95, x2: 460, y2: 140, stroke: '#8b5cf6', strokeWidth: 3 }),
+      txt(140, 40, 'วัตถุ (s > f)', { fontSize: 11, fill: '#f43f5e', fontWeight: 'bold' }),
+      txt(300, 17, 'เลนส์นูน (f > 0)', { fontSize: 11, fill: '#0ea5e9', fontWeight: 'bold' }),
+      txt(380, 88, 'F', { fontWeight: 'bold', fill: '#f59e0b' }),
+      txt(460, 160, 'ภาพจริงหัวกลับ (s\' > 0)', { fontSize: 11, fill: '#8b5cf6', fontWeight: 'bold' })
+    ]),
+
+    organicChem: () => svgBox('หมู่ฟังก์ชันสำคัญในเคมีอินทรีย์และพอลิเมอร์', 'จุดเดือด: กรดคาร์บอกซิลิก > แอลกอฮอล์ > แอลดีไฮด์/คีโตน > แอลเคน', '0 0 600 175', [
+      ...[
+        ['-OH', 'แอลกอฮอล์ (R-OH)', 'พันธะ H • ละลายน้ำได้ดี', 25, '#10b981'],
+        ['-COOH', 'กรดคาร์บอกซิลิก', 'กรดอ่อน • ทำปฏิกิริยาเบส', 168, '#ef4444'],
+        ['-COO-', 'เอสเทอร์ (R-COO-R\')', 'กลิ่นหอมผลไม้ • ปฏิกิริยาเอสเทอริฟิเคชัน', 311, '#f59e0b'],
+        ['-CONH-', 'เอไมด์ / พอลิเมอร์', 'พันธะเพปไทด์ในโปรตีน/ไนลอน', 454, '#8b5cf6']
+      ].map(([grp, name, note, x, col]) => React.createElement('g', { key: grp }, [
+        React.createElement('rect', { x, y: 25, width: 132, height: 125, rx: 14, fill: col, fillOpacity: 0.12, stroke: col, strokeWidth: 2 }),
+        txt(x + 66, 56, grp, { fill: col, fontWeight: 'bold', fontSize: 15 }),
+        txt(x + 66, 86, name, { fontSize: 10, fontWeight: 'bold' }),
+        txt(x + 66, 118, note, { fontSize: 9.5 })
+      ]))
+    ]),
+
+    cellTransport: () => svgBox('การลำเลียงสารผ่านเยื่อหุ้มเซลล์ (Passive vs Active Transport)', 'Passive: ตามความเข้มข้น (มาก → น้อย) ไม่ใช้ ATP | Active: ทวนความเข้มข้น ต้องใช้ ATP', '0 0 600 185', [
+      React.createElement('rect', { key: 'mem', x: 265, y: 25, width: 70, height: 135, rx: 10, fill: '#f59e0b', fillOpacity: 0.2, stroke: '#f59e0b', strokeWidth: 2 }),
+      txt(300, 96, 'เยื่อหุ้มเซลล์', { fontSize: 10, fontWeight: 'bold', fill: '#d97706' }),
+      React.createElement('rect', { key: 'pbox', x: 30, y: 25, width: 210, height: 135, rx: 14, fill: '#10b981', fillOpacity: 0.1, stroke: '#10b981', strokeWidth: 2 }),
+      txt(135, 52, 'Passive Transport (ไม่ใช้ ATP)', { fill: '#10b981', fontWeight: 'bold', fontSize: 11 }),
+      txt(135, 82, '• แพร่ธรรมดา / แพร่แบบฟาซิลิเทต', { fontSize: 10.5 }),
+      txt(135, 106, '• ออสโมซิส (น้ำ: เจือจาง → เข้มข้น)', { fontSize: 10.5 }),
+      txt(135, 134, 'ทิศทาง: เข้มข้นมาก ──▶ น้อย', { fontSize: 11, fontWeight: 'bold', fill: '#10b981' }),
+      React.createElement('rect', { key: 'abox', x: 360, y: 25, width: 210, height: 135, rx: 14, fill: '#ec4899', fillOpacity: 0.1, stroke: '#ec4899', strokeWidth: 2 }),
+      txt(465, 52, 'Active Transport (ใช้ ATP)', { fill: '#ec4899', fontWeight: 'bold', fontSize: 11 }),
+      txt(465, 82, '• ปั๊มไอออน (เช่น Na⁺/K⁺ Pump)', { fontSize: 10.5 }),
+      txt(465, 106, '• เอนโด/เอกโซไซโทซิส (ถุงเวสิเคิล)', { fontSize: 10.5 }),
+      txt(465, 134, 'ทิศทาง: เข้มข้นน้อย ──▶ มาก', { fontSize: 11, fontWeight: 'bold', fill: '#ec4899' })
+    ]),
+
+    solarSystem: () => svgBox('ระบบสุริยะ (ดาวเคราะห์ชั้นใน vs ชั้นนอก) และฤดูกาลบนโลก', 'แกนโลกเอียง 23.5° ทำให้ซีกโลกเหนือ-ใต้รับแสงอาทิตย์ต่างกันตลอดปี → เกิด 4 ฤดู', '0 0 600 185', [
+      React.createElement('circle', { key: 'sun', cx: 80, cy: 90, r: 34, fill: '#facc15', stroke: '#eab308', strokeWidth: 2.5 }),
+      txt(80, 94, 'ดวงอาทิตย์', { fontSize: 10, fontWeight: 'bold', fill: '#713f12' }),
+      React.createElement('rect', { key: 'in', x: 145, y: 32, width: 205, height: 116, rx: 14, fill: '#f97316', fillOpacity: 0.1, stroke: '#f97316', strokeWidth: 2 }),
+      txt(247, 56, 'ดาวเคราะห์ชั้นใน (หินแข็ง)', { fill: '#ea580c', fontWeight: 'bold', fontSize: 11 }),
+      txt(247, 82, 'พุธ • ศุกร์ • โลก • อังคาร', { fontSize: 11, fontWeight: 'bold' }),
+      txt(247, 108, 'ขนาดเล็ก • หนาแน่นสูง • ดวงจันทร์น้อย', { fontSize: 10 }),
+      txt(247, 132, '(คั่นด้วยแถบดาวเคราะห์น้อย)', { fontSize: 10, fill: '#64748b' }),
+      React.createElement('rect', { key: 'out', x: 370, y: 32, width: 205, height: 116, rx: 14, fill: '#0ea5e9', fillOpacity: 0.1, stroke: '#0ea5e9', strokeWidth: 2 }),
+      txt(472, 56, 'ดาวเคราะห์ชั้นนอก (แก๊ส/น้ำแข็ง)', { fill: '#0284c7', fontWeight: 'bold', fontSize: 11 }),
+      txt(472, 82, 'พฤหัสฯ • เสาร์ • ยูเรนัส • เนปจูน', { fontSize: 11, fontWeight: 'bold' }),
+      txt(472, 108, 'ขนาดใหญ่ • หนาแน่นต่ำ • มีวงแหวน', { fontSize: 10 }),
+      txt(472, 132, 'กฎเคปเลอร์: T² ∝ a³ (ไกลยิ่งโคจรช้า)', { fontSize: 10, fill: '#0284c7', fontWeight: 'bold' })
     ])
   };
 
@@ -370,8 +447,10 @@
     const t = (lesson.title || '').toLowerCase();
 
     if (sub === 'physics') {
+      if (t.includes('อะตอม') || t.includes('นิวเคลียร์') || t.includes('อนุภาค')) return diagrams.atomicNuclear();
+      if (t.includes('แสง') || t.includes('ทัศน')) return diagrams.opticsRay();
       if (t.includes('ฮาร์มอนิก') || t.includes('shm')) return diagrams.shm();
-      if (t.includes('คลื่น') || t.includes('เสียง') || t.includes('แสง') || t.includes('ทัศน')) return diagrams.wave();
+      if (t.includes('คลื่น') || t.includes('เสียง')) return diagrams.wave();
       if (t.includes('ไฟฟ้า') || t.includes('แม่เหล็ก')) return diagrams.circuit();
       if (t.includes('ความร้อน') || t.includes('แก๊ส')) return diagrams.gas();
       if (t.includes('แนวตรง')) return diagrams.motionGraph();
@@ -382,12 +461,14 @@
       if (t.includes('เคมีไฟฟ้า')) return diagrams.electrochem();
       if (t.includes('กรด') || t.includes('เบส')) return diagrams.ph();
       if (t.includes('แก๊ส')) return diagrams.gas();
+      if (t.includes('อินทรีย์') || t.includes('พอลิเมอร์')) return diagrams.organicChem();
       if (t.includes('อัตรา') || t.includes('สมดุล') || t.includes('ปฏิกิริยา')) return diagrams.reactionEa();
       if (t.includes('โมล') || t.includes('ปริมาณสัมพันธ์') || t.includes('ปฏิบัติการ') || t.includes('แก้ปัญหา')) return diagrams.mole();
       return diagrams.bonding();
     }
 
     if (sub === 'biology') {
+      if (t.includes('ลำเลียง') || t.includes('เซลล์และการทำงาน')) return diagrams.cellTransport();
       if (t.includes('สังเคราะห์ด้วยแสง') || t.includes('พืช') || t.includes('ดอก')) return diagrams.photosynthesis();
       if (t.includes('ย่อยอาหาร') || t.includes('หมุนเวียนเลือด') || t.includes('หายใจ')) return diagrams.circulation();
       if (t.includes('ประสาท') || t.includes('ฮอร์โมน') || t.includes('ภูมิคุ้มกัน') || t.includes('ดุลยภาพ') || t.includes('เคลื่อนที่') || t.includes('พฤติกรรม')) return diagrams.nervous();
@@ -398,6 +479,7 @@
 
     if (sub === 'earth-space') {
       if (t.includes('เทคโนโลยีอวกาศ') || t.includes('มหาสมุทร')) return diagrams.orbits();
+      if (t.includes('ระบบสุริยะ') || t.includes('ทรงกลมฟ้า')) return diagrams.solarSystem();
       if (t.includes('โครงสร้างโลก') || t.includes('ธรณี') || t.includes('หิน') || t.includes('แผ่นดินไหว')) return diagrams.earthLayers();
       if (t.includes('เมฆ') || t.includes('ภูมิอากาศ') || t.includes('อุตุนิยม') || t.includes('พลังงานของโลก') || t.includes('บรรยากาศ')) return diagrams.wind();
       return diagrams.stars();

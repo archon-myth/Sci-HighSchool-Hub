@@ -118,15 +118,55 @@ window.RichText = (function () {
         return;
       }
 
-      // Process normal markdown lines
+      // Process normal markdown lines (with table block support)
       const lines = seg.split('\n');
-      lines.forEach((rawLine, lineIdx) => {
+      for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
+        const rawLine = lines[lineIdx];
         const line = rawLine.trimEnd();
         const trimmed = line.trim();
         const key = `line-${blockIdx++}-${lineIdx}`;
 
         if (!trimmed) {
-          return;
+          continue;
+        }
+
+        // Markdown Table detection: current line starts with | and next line is separator |---|
+        if (trimmed.startsWith('|') && lineIdx + 1 < lines.length && /^\|[\s:-]+\|/.test(lines[lineIdx + 1].trim())) {
+          const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+          const headers = parseRow(trimmed);
+          lineIdx += 2; // skip header + separator
+          const rows = [];
+          while (lineIdx < lines.length && lines[lineIdx].trim().startsWith('|')) {
+            rows.push(parseRow(lines[lineIdx]));
+            lineIdx++;
+          }
+          lineIdx--; // adjust for outer loop increment
+
+          elements.push(React.createElement('div', {
+            key: `${key}-tbl-wrap`,
+            className: 'overflow-x-auto my-4 rounded-xl border border-slate-200 dark:border-slate-700'
+          }, React.createElement('table', {
+            className: 'min-w-full divide-y divide-slate-200 dark:divide-slate-700 text-xs sm:text-sm text-left'
+          }, [
+            React.createElement('thead', {
+              key: 'thead',
+              className: 'bg-slate-100 dark:bg-slate-800 font-heading font-semibold text-slate-800 dark:text-slate-200'
+            }, React.createElement('tr', null, headers.map((h, hi) => React.createElement('th', {
+              key: hi,
+              className: 'px-3 py-2.5 whitespace-nowrap'
+            }, renderInline(h, `${key}-th-${hi}`))))),
+            React.createElement('tbody', {
+              key: 'tbody',
+              className: 'divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900'
+            }, rows.map((row, ri) => React.createElement('tr', {
+              key: ri,
+              className: 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+            }, row.map((cell, ci) => React.createElement('td', {
+              key: ci,
+              className: 'px-3 py-2 text-slate-700 dark:text-slate-300'
+            }, renderInline(cell, `${key}-td-${ri}-${ci}`))))))
+          ])));
+          continue;
         }
 
         // ### Subheading
@@ -141,7 +181,7 @@ window.RichText = (function () {
             }),
             React.createElement('span', { key: `${key}-txt` }, renderInline(trimmed.slice(4), key))
           ]));
-          return;
+          continue;
         }
 
         // ## Heading
@@ -150,7 +190,7 @@ window.RichText = (function () {
             key,
             className: 'font-heading font-bold text-lg sm:text-xl text-slate-900 dark:text-white mt-5 mb-2'
           }, renderInline(trimmed.slice(3), key)));
-          return;
+          continue;
         }
 
         // Nested bullet (starts with spaces + -)
@@ -166,7 +206,7 @@ window.RichText = (function () {
             }),
             React.createElement('div', { key: `${key}-body`, className: 'flex-1 leading-relaxed' }, renderInline(nestedBullet[1], key))
           ]));
-          return;
+          continue;
         }
 
         // Top-level bullet (- or *)
@@ -182,7 +222,7 @@ window.RichText = (function () {
             }),
             React.createElement('div', { key: `${key}-body`, className: 'flex-1 leading-relaxed' }, renderInline(topBullet[1], key))
           ]));
-          return;
+          continue;
         }
 
         // Numbered list item (e.g. "1. ...")
@@ -198,7 +238,7 @@ window.RichText = (function () {
             }, numMatch[1]),
             React.createElement('div', { key: `${key}-body`, className: 'flex-1 leading-relaxed' }, renderInline(numMatch[2], key))
           ]));
-          return;
+          continue;
         }
 
         // Regular paragraph
@@ -206,7 +246,7 @@ window.RichText = (function () {
           key,
           className: 'my-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed'
         }, renderInline(trimmed, key)));
-      });
+      }
     });
 
     return React.createElement('div', { className: 'space-y-1' }, elements);

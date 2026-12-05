@@ -56,6 +56,7 @@ function App() {
 
   // Modal States
   const [modalLesson, setModalLesson] = React.useState(null);
+  const [flashcardsLesson, setFlashcardsLesson] = React.useState(null);
   const [activeQuizLessonId, setActiveQuizLessonId] = React.useState(null);
   const [shareToast, setShareToast] = React.useState('');
   const [showShareGuide, setShowShareGuide] = React.useState(false);
@@ -298,7 +299,7 @@ function App() {
 
   // Body scroll lock when any modal is open
   React.useEffect(() => {
-    const anyModalOpen = Boolean(modalLesson || activeQuizLessonId || showShareGuide);
+    const anyModalOpen = Boolean(modalLesson || flashcardsLesson || activeQuizLessonId || showShareGuide);
     if (anyModalOpen) {
       document.body.style.overflow = 'hidden';
     } else {
@@ -307,7 +308,7 @@ function App() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [modalLesson, activeQuizLessonId, showShareGuide]);
+  }, [modalLesson, flashcardsLesson, activeQuizLessonId, showShareGuide]);
 
   // Close ShareGuide on Escape
   React.useEffect(() => {
@@ -631,9 +632,17 @@ function App() {
       isBookmarked: bookmarks.includes(modalLesson.id),
       onToggleBookmark: toggleBookmark,
       onStartQuiz: handleStartQuiz,
+      onOpenFlashcards: (l) => setFlashcardsLesson(l),
       onSelectLesson: handleOpenLessonModal,
       allLessons,
       onShare: handleShare
+    }),
+
+    flashcardsLesson && window.FlashcardsModal && React.createElement(window.FlashcardsModal, {
+      key: 'modal-flashcards',
+      isOpen: !!flashcardsLesson,
+      onClose: () => setFlashcardsLesson(null),
+      lesson: flashcardsLesson
     }),
 
     activeQuizLesson && React.createElement(QuizActiveModal, {

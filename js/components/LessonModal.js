@@ -12,6 +12,7 @@ function LessonModal({
   isBookmarked = false,
   onToggleBookmark,
   onStartQuiz,
+  onOpenFlashcards,
   onSelectLesson,
   allLessons,
   onShare
@@ -325,8 +326,41 @@ function LessonModal({
             }, [
               React.createElement(Icons.Share2, { size: 16 }),
               React.createElement('span', null, 'แชร์บทเรียนนี้')
+            ]),
+
+            onOpenFlashcards && ((lesson.vocabulary && lesson.vocabulary.length > 0) || (lesson.formulas && lesson.formulas.length > 0)) && React.createElement('button', {
+              key: 'btn-modal-flashcards',
+              onClick: () => onOpenFlashcards(lesson),
+              className: 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-medium bg-white/20 hover:bg-white/30 text-white backdrop-blur-md flex items-center gap-1.5 shadow-xs transition-colors'
+            }, [
+              React.createElement(Icons.Sparkles, { size: 16 }),
+              React.createElement('span', null, 'ทบทวน Flashcards')
             ])
           ])
+        ]),
+
+        // สรุป 1 นาที (1-Minute TL;DR Box)
+        ((lesson.tldr && lesson.tldr.length > 0) || (lesson.objectives && lesson.objectives.length > 0)) && React.createElement('div', {
+          key: 'tldr-box',
+          className: 'p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-pink-50/80 via-white to-sky-50/80 dark:from-pink-950/30 dark:via-slate-800/80 dark:to-sky-950/30 border border-pink-200/80 dark:border-pink-800/50 shadow-xs'
+        }, [
+          React.createElement('div', {
+            key: 'tldr-title',
+            className: 'font-heading font-bold text-sm sm:text-base text-pink-700 dark:text-sky-300 flex items-center gap-2 mb-2.5'
+          }, [
+            React.createElement(Icons.Zap, { size: 17, className: 'text-pink-500 dark:text-sky-400' }),
+            React.createElement('span', null, 'สรุปเร็วใน 1 นาที (Key Takeaways)')
+          ]),
+          React.createElement('ul', {
+            key: 'tldr-list',
+            className: 'space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200'
+          }, (lesson.tldr || lesson.objectives.slice(0, 3)).map((item, idx) => React.createElement('li', {
+            key: idx,
+            className: 'flex items-start gap-2'
+          }, [
+            React.createElement('span', { className: 'text-pink-500 dark:text-sky-400 font-bold' }, '•'),
+            React.createElement('span', null, window.RichText ? window.RichText.inline(item, `tldr-${idx}`) : item)
+          ])))
         ]),
 
         // 1. ภาพรวมของบทเรียน (Overview)

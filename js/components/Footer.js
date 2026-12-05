@@ -44,7 +44,7 @@ function Footer({ setActiveTab, setSelectedSemester, setSelectedSubject }) {
               alt: 'WIT & SIP Logo',
               className: 'w-full h-full object-contain'
             })),
-            React.createElement('span', { key: 'footer-brand' }, 'Sci-M.5 Hub')
+            React.createElement('span', { key: 'footer-brand' }, 'Sci-Hub ม.ปลาย')
           ]),
           React.createElement('p', {
             className: 'text-xs sm:text-sm leading-relaxed text-slate-500 dark:text-slate-400 font-light'
@@ -94,7 +94,7 @@ function Footer({ setActiveTab, setSelectedSemester, setSelectedSubject }) {
               React.createElement('button', {
                 onClick: () => { setActiveTab('quizzes'); scrollToTop(); },
                 className: 'hover:text-blue-600 dark:hover:text-blue-400 transition-colors'
-              }, 'คลังแบบทดสอบ 135 ข้อ')
+              }, 'คลังแบบทดสอบ 420 ข้อ')
             ]),
             React.createElement('li', { key: 'prog-all' }, [
               React.createElement('button', {
@@ -133,7 +133,7 @@ function Footer({ setActiveTab, setSelectedSemester, setSelectedSubject }) {
       React.createElement('div', {
         className: 'pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400'
       }, [
-        React.createElement('p', null, '© 2026 Sci-M.5 Knowledge Hub. จัดทำเพื่อการศึกษาโดยนักเรียนห้องวิทย์พลังสิบ. ไม่สงวนลิขสิทธิ์เพื่อการศึกษา.'),
+        React.createElement('p', null, '© 2026 Sci-Hub Knowledge Hub. จัดทำเพื่อการศึกษาโดยนักเรียนห้องวิทย์พลังสิบ. ไม่สงวนลิขสิทธิ์เพื่อการศึกษา.'),
         React.createElement('button', {
           onClick: scrollToTop,
           className: 'hover:text-blue-600 dark:hover:text-blue-400 font-heading font-medium flex items-center gap-1'

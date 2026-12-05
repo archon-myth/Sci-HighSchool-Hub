@@ -134,7 +134,7 @@ function AboutSection() {
         ]),
         React.createElement('h3', {
           className: 'font-heading text-xl sm:text-2xl font-bold mb-4'
-        }, 'Sci-M.5 Knowledge Hub: นวัตกรรมการเรียนรู้วิทยาศาสตร์ยุคดิจิทัล'),
+        }, 'Sci-Hub Knowledge Hub: นวัตกรรมการเรียนรู้วิทยาศาสตร์ ม.ปลาย ยุคดิจิทัล'),
         React.createElement('p', {
           className: 'text-sm sm:text-base text-slate-200 leading-relaxed font-light mb-6'
         }, 'โครงการเว็บไซต์สื่อการเรียนรู้นี้ พัฒนาขึ้นโดยนักเรียนห้องเรียนพิเศษวิทยาศาสตร์พลังสิบ ชั้นมัธยมศึกษาปีที่ 5 ภายใต้การควบคุมและให้คำปรึกษาของครูผู้สอน เพื่อสร้างสรรค์สื่อดิจิทัลเพื่อการศึกษาแบบเปิด (Open Educational Resources) ที่รวบรวมเนื้อหา 4 สาขาวิชา ได้แก่ ชีววิทยา เคมี ฟิสิกส์ และโลก ดาราศาสตร์ และอวกาศ ทั้งภาคเรียนที่ 1 และ 2 ครบถ้วนตามมาตรฐานหลักสูตรแกนกลาง สสวท. ช่วยลดความเหลื่อมล้ำและส่งเสริมการเรียนรู้ตลอดชีวิตด้วยตนเอง'),
@@ -148,7 +148,7 @@ function AboutSection() {
           ]),
           React.createElement('div', null, [
             React.createElement('span', { className: 'text-slate-400 block' }, 'แผนการเรียน:'),
-            React.createElement('span', { className: 'font-semibold text-white' }, 'ห้องเรียนพิเศษวิทยาศาสตร์พลังสิบ ม.5')
+            React.createElement('span', { className: 'font-semibold text-white' }, 'ห้องเรียนพิเศษวิทยาศาสตร์พลังสิบ ม.ปลาย')
           ]),
           React.createElement('div', null, [
             React.createElement('span', { className: 'text-slate-400 block' }, 'มาตรฐานอ้างอิง:'),
@@ -259,7 +259,7 @@ function AboutSection() {
         rel: 'noopener noreferrer',
         className: 'inline-flex items-center gap-2 text-xs sm:text-sm font-heading font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 underline'
       }, [
-        React.createElement('span', null, 'เยี่ยมชมเว็บไซต์สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.) ระดับ ม.5'),
+        React.createElement('span', null, 'เยี่ยมชมเว็บไซต์สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.) ระดับ ม.ปลาย'),
         React.createElement(Icons.ExternalLink, { size: 14 })
       ])
     ])

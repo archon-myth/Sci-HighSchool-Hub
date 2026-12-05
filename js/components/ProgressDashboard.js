@@ -156,7 +156,7 @@ function ProgressDashboard({
       React.createElement('div', { className: 'flex items-center justify-between mb-3' }, [
         React.createElement('h3', { className: 'font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2' }, [
           React.createElement(Icons.Sparkles, { size: 20, className: 'text-amber-500' }),
-          React.createElement('span', null, 'ความสำเร็จตามเป้าหมายการเรียนรู้วิทยาศาสตร์ ม.5')
+          React.createElement('span', null, 'ความสำเร็จตามเป้าหมายการเรียนรู้วิทยาศาสตร์ ม.ปลาย (ม.4–ม.6)')
         ]),
         React.createElement('span', { className: 'font-mono font-bold text-xl text-blue-600 dark:text-blue-400' }, `${overallPercentage}%`)
       ]),
@@ -170,7 +170,7 @@ function ProgressDashboard({
         className: 'mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400'
       }, [
         React.createElement('span', null, 'เริ่มต้นเรียนรู้'),
-        React.createElement('span', null, `อ่านสำเร็จ ${readCount} จาก 27 บทเรียนมาตรฐาน สสวท.`)
+        React.createElement('span', null, `อ่านสำเร็จ ${readCount} จาก ${totalLessons} บทเรียนมาตรฐาน สสวท.`)
       ])
     ]),
 

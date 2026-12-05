@@ -212,8 +212,8 @@ function App() {
     const baseUrl = `${window.location.origin}${window.location.pathname}${window.location.search}`;
     const shareHash = lesson ? `#lesson=${lesson.id}` : (activeTab !== 'lessons' ? `#tab=${activeTab}` : '');
     const shareUrl = `${baseUrl}${shareHash}`;
-    const shareTitle = lesson ? `${lesson.title} | Sci-M.5 Knowledge Hub` : 'Sci-M.5 Knowledge Hub | ศูนย์รวมความรู้วิทยาศาสตร์ ม.5';
-    const shareText = lesson ? `มาอ่านสรุปบทเรียน "${lesson.title}" (${lesson.subjectName}) กัน!` : 'ศูนย์รวมความรู้วิทยาศาสตร์ ม.5 ครบ 27 บทเรียน พร้อมแบบทดสอบ 135 ข้อ';
+    const shareTitle = lesson ? `${lesson.title} | Sci-Hub Knowledge Hub` : 'Sci-Hub Knowledge Hub | ศูนย์รวมความรู้วิทยาศาสตร์ ม.ปลาย (ม.4–ม.6)';
+    const shareText = lesson ? `มาอ่านสรุปบทเรียน "${lesson.title}" (${lesson.subjectName}) กัน!` : `ศูนย์รวมความรู้วิทยาศาสตร์ ม.ปลาย (ม.4–ม.6) ครบ ${allLessons.length} บทเรียน พร้อมแบบทดสอบ ${allQuizzes.length} ข้อ`;
 
     if (navigator.share) {
       try {

@@ -333,6 +333,10 @@ function QuizActiveModal({
             key: `q-${currentQ.id}`,
             className: 'space-y-4'
           }, [
+            currentQ.passage && React.createElement('div', {
+              key: `passage-${currentQ.id}`,
+              className: 'p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed space-y-1.5'
+            }, window.RichText ? window.RichText.block(currentQ.passage) : currentQ.passage),
             React.createElement('h4', {
               className: 'font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-relaxed'
             }, [

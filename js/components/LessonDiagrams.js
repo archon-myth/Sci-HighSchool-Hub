@@ -343,6 +343,142 @@
       };
     }
 
+    // 12. Chemistry: Gas Laws (Boyle & Charles Graphs)
+    if (text.includes('แก๊ส') && lesson.subject === 'chemistry') {
+      return {
+        title: 'กราฟกฎของแก๊ส: กฎของบอยล์ (P–V) และ กฎของชาร์ล (V–T)',
+        subtitle: 'บอยล์: P แปรผกผัน V (อุณหภูมิคงที่) | ชาร์ล: V แปรผันตรง T เคลวิน (ความดันคงที่)',
+        render: () => svgBox('กราฟความสัมพันธ์สมบัติของแก๊สอุดมคติ (PV = nRT)', 'ต้องแปลงอุณหภูมิเป็นเคลวิน (K = °C + 273) เสมอก่อนคำนวณ!', '0 0 600 195', [
+          // Left: Boyle P vs V
+          React.createElement('rect', { key: 'g1', x: 35, y: 20, width: 245, height: 155, rx: 12, fill: '#0ea5e9', fillOpacity: 0.06, stroke: '#0ea5e9', strokeWidth: 1.5 }),
+          React.createElement('line', { key: 'ax1y', x1: 70, y1: 42, x2: 70, y2: 145, stroke: 'currentColor', strokeWidth: 2 }),
+          React.createElement('line', { key: 'ax1x', x1: 70, y1: 145, x2: 250, y2: 145, stroke: 'currentColor', strokeWidth: 2 }),
+          React.createElement('path', { key: 'hyp', d: 'M 82 52 Q 105 125, 240 135', fill: 'none', stroke: '#0ea5e9', strokeWidth: 3 }),
+          txt(56, 48, 'P', { fontWeight: 'bold' }),
+          txt(255, 149, 'V', { fontWeight: 'bold' }),
+          txt(160, 166, 'Boyle: P₁V₁ = P₂V₂ (T คงที่)', { fontSize: 11, fill: '#0ea5e9', fontWeight: 'bold' }),
+          // Right: Charles V vs T(K)
+          React.createElement('rect', { key: 'g2', x: 320, y: 20, width: 245, height: 155, rx: 12, fill: '#10b981', fillOpacity: 0.06, stroke: '#10b981', strokeWidth: 1.5 }),
+          React.createElement('line', { key: 'ax2y', x1: 355, y1: 42, x2: 355, y2: 145, stroke: 'currentColor', strokeWidth: 2 }),
+          React.createElement('line', { key: 'ax2x', x1: 355, y1: 145, x2: 535, y2: 145, stroke: 'currentColor', strokeWidth: 2 }),
+          React.createElement('line', { key: 'chline', x1: 355, y1: 145, x2: 520, y2: 52, stroke: '#10b981', strokeWidth: 3 }),
+          txt(341, 48, 'V', { fontWeight: 'bold' }),
+          txt(542, 149, 'T(K)', { fontWeight: 'bold', fontSize: 11 }),
+          txt(442, 166, 'Charles: V₁/T₁ = V₂/T₂ (P คงที่)', { fontSize: 11, fill: '#10b981', fontWeight: 'bold' })
+        ])
+      };
+    }
+
+    // 13. Chemistry: Mole Bridge, Stoichiometry & Lab Safety
+    if (text.includes('โมล') || text.includes('ปริมาณสัมพันธ์') || text.includes('ปฏิบัติการเคมี')) {
+      return {
+        title: 'สะพานเชื่อมโมล (Mole Bridge) หัวใจของปริมาณสัมพันธ์',
+        subtitle: 'ทุกอย่างในเคมีคำนวณผ่าน "โมล (n)" เป็นตัวกลางเสมอ',
+        render: () => svgBox('แผนผังการแปลงหน่วยโมล (n = g/MW = N/6.02×10²³ = V_STP/22.4)', 'เมื่อเทียบสารต่างชนิดในสมการเคมี ต้องเทียบด้วยอัตราส่วนโมลหลังดุลสมการเท่านั้น', '0 0 600 185', [
+          React.createElement('rect', { key: 'mc', x: 225, y: 65, width: 150, height: 55, rx: 14, fill: '#8b5cf6', fillOpacity: 0.2, stroke: '#8b5cf6', strokeWidth: 2.5 }),
+          txt(300, 97, 'โมล (n)', { fontSize: 15, fontWeight: 'bold', fill: '#8b5cf6' }),
+          React.createElement('rect', { key: 'm1', x: 25, y: 25, width: 145, height: 48, rx: 10, fill: '#0ea5e9', fillOpacity: 0.14, stroke: '#0ea5e9', strokeWidth: 2 }),
+          txt(97, 53, 'มวล (g) ÷ MW', { fontSize: 11, fontWeight: 'bold' }),
+          React.createElement('rect', { key: 'm2', x: 25, y: 115, width: 145, height: 48, rx: 10, fill: '#10b981', fillOpacity: 0.14, stroke: '#10b981', strokeWidth: 2 }),
+          txt(97, 143, 'อนุภาค ÷ 6.02×10²³', { fontSize: 11, fontWeight: 'bold' }),
+          React.createElement('rect', { key: 'm3', x: 430, y: 25, width: 145, height: 48, rx: 10, fill: '#f59e0b', fillOpacity: 0.14, stroke: '#f59e0b', strokeWidth: 2 }),
+          txt(502, 53, 'แก๊ส STP (dm³) ÷ 22.4', { fontSize: 11, fontWeight: 'bold' }),
+          React.createElement('rect', { key: 'm4', x: 430, y: 115, width: 145, height: 48, rx: 10, fill: '#ec4899', fillOpacity: 0.14, stroke: '#ec4899', strokeWidth: 2 }),
+          txt(502, 143, 'สารละลาย: n = C·V(L)', { fontSize: 11, fontWeight: 'bold' }),
+          React.createElement('line', { key: 'l1', x1: 170, y1: 50, x2: 225, y2: 85, stroke: 'currentColor', strokeWidth: 1.8, opacity: 0.5 }),
+          React.createElement('line', { key: 'l2', x1: 170, y1: 138, x2: 225, y2: 102, stroke: 'currentColor', strokeWidth: 1.8, opacity: 0.5 }),
+          React.createElement('line', { key: 'l3', x1: 375, y1: 85, x2: 430, y2: 50, stroke: 'currentColor', strokeWidth: 1.8, opacity: 0.5 }),
+          React.createElement('line', { key: 'l4', x1: 375, y1: 102, x2: 430, y2: 138, stroke: 'currentColor', strokeWidth: 1.8, opacity: 0.5 })
+        ])
+      };
+    }
+
+    // 14. Biology: Ecology Pyramid & Population Growth Curves
+    if (text.includes('นิเวศ') || text.includes('ไบโอม') || text.includes('ประชากร') || text.includes('ความหลากหลาย')) {
+      return {
+        title: 'กฎ 10% ในปิรามิดพลังงาน และกราฟการเติบโตของประชากร (J vs S)',
+        subtitle: 'พลังงานส่งต่อลำดับขั้นละ ~10% (อีก 90% สูญเสียเป็นความร้อน/เมแทบอลิซึม)',
+        render: () => svgBox('ปิรามิดพลังงาน (กฎ 10%) และกราฟประชากร (J-curve vs S-curve)', 'Logistic (S-curve) หยุดเติบโตเมื่อถึงขีดจำกัดความจุของสิ่งแวดล้อม (K)', '0 0 600 200', [
+          // Left: Energy Pyramid
+          React.createElement('polygon', { key: 'p3', points: '140,35 190,72 90,72', fill: '#ef4444', fillOpacity: 0.25, stroke: '#ef4444', strokeWidth: 2 }),
+          React.createElement('polygon', { key: 'p2', points: '90,74 190,74 215,115 65,115', fill: '#f59e0b', fillOpacity: 0.25, stroke: '#f59e0b', strokeWidth: 2 }),
+          React.createElement('polygon', { key: 'p1', points: '65,117 215,117 245,160 35,160', fill: '#10b981', fillOpacity: 0.25, stroke: '#10b981', strokeWidth: 2 }),
+          txt(140, 62, 'ผู้บริโภคอันดับสูง (10)', { fontSize: 10, fontWeight: 'bold' }),
+          txt(140, 99, 'ผู้บริโภคปฐมภูมิ (100)', { fontSize: 11, fontWeight: 'bold' }),
+          txt(140, 143, 'ผู้ผลิต / พืช (1,000 kcal)', { fontSize: 11, fontWeight: 'bold' }),
+          txt(140, 182, 'ส่งต่อพลังงาน ~10% ต่อขั้น', { fontSize: 11, fill: '#10b981', fontWeight: 'bold' }),
+          // Right: J vs S Curve
+          React.createElement('line', { key: 'gy', x1: 330, y1: 35, x2: 330, y2: 158, stroke: 'currentColor', strokeWidth: 2 }),
+          React.createElement('line', { key: 'gx', x1: 330, y1: 158, x2: 555, y2: 158, stroke: 'currentColor', strokeWidth: 2 }),
+          React.createElement('line', { key: 'kline', x1: 330, y1: 58, x2: 550, y2: 58, stroke: '#ef4444', strokeWidth: 1.5, strokeDasharray: '5 4' }),
+          React.createElement('path', { key: 'scurve', d: 'M 335 154 C 400 150, 420 62, 540 60', fill: 'none', stroke: '#0ea5e9', strokeWidth: 3 }),
+          React.createElement('path', { key: 'jcurve', d: 'M 335 154 Q 425 148, 455 36', fill: 'none', stroke: '#ec4899', strokeWidth: 2.5, strokeDasharray: '4 3' }),
+          txt(545, 50, 'K (Carrying Capacity)', { textAnchor: 'end', fontSize: 10, fill: '#ef4444', fontWeight: 'bold' }),
+          txt(440, 182, 'S-curve (สมดุล K) vs J-curve (โตไม่จำกัด)', { fontSize: 11, fill: '#0ea5e9', fontWeight: 'bold' })
+        ])
+      };
+    }
+
+    // 15. Biology: Digestive & Circulatory Systems
+    if (text.includes('ย่อยอาหาร') || text.includes('หมุนเวียนเลือด') || text.includes('น้ำเหลือง')) {
+      return {
+        title: 'วงจรไหลเวียนเลือดผ่านหัวใจ 4 ห้อง และเส้นทางการย่อยอาหาร',
+        subtitle: 'หัวใจซีกขวา (รับเลือดดำ → ส่งไปปอด) | หัวใจซีกซ้าย (รับเลือดแดงจากปอด → สูบฉีดทั่วร่างกาย)',
+        render: () => svgBox('วงจรไหลเวียนเลือดคู่ (Double Circulation)', 'หลอดเลือด Artery นำเลือด "ออก" จากหัวใจ | Vein นำเลือด "เข้า" สู่หัวใจเสมอ', '0 0 600 190', [
+          React.createElement('rect', { key: 'lung', x: 230, y: 18, width: 140, height: 42, rx: 12, fill: '#0ea5e9', fillOpacity: 0.16, stroke: '#0ea5e9', strokeWidth: 2 }),
+          txt(300, 43, 'ปอด (แลกเปลี่ยน O₂/CO₂)', { fontSize: 11, fontWeight: 'bold', fill: '#0ea5e9' }),
+          React.createElement('rect', { key: 'hr', x: 145, y: 78, width: 145, height: 50, rx: 10, fill: '#64748b', fillOpacity: 0.18, stroke: '#64748b', strokeWidth: 2 }),
+          txt(217, 100, 'หัวใจซีกขวา (RA → RV)', { fontSize: 11, fontWeight: 'bold' }),
+          txt(217, 117, 'เลือด O₂ ต่ำ (ส่งไปปอด)', { fontSize: 10 }),
+          React.createElement('rect', { key: 'hl', x: 310, y: 78, width: 145, height: 50, rx: 10, fill: '#ef4444', fillOpacity: 0.18, stroke: '#ef4444', strokeWidth: 2 }),
+          txt(382, 100, 'หัวใจซีกซ้าย (LA → LV)', { fontSize: 11, fontWeight: 'bold', fill: '#ef4444' }),
+          txt(382, 117, 'เลือด O₂ สูง (ผนัง LV หนาสุด)', { fontSize: 10 }),
+          React.createElement('rect', { key: 'body', x: 210, y: 145, width: 180, height: 34, rx: 10, fill: '#10b981', fillOpacity: 0.15, stroke: '#10b981', strokeWidth: 2 }),
+          txt(300, 166, 'เซลล์ทั่วร่างกาย (ใช้ O₂ + สารอาหาร)', { fontSize: 11, fontWeight: 'bold', fill: '#10b981' })
+        ])
+      };
+    }
+
+    // 16. Earth & Space: Global Atmospheric Circulation & Space Tech Orbits
+    if (text.includes('มหาสมุทร') || text.includes('เทคโนโลยีอวกาศ')) {
+      return {
+        title: 'วงโคจรดาวเทียม (LEO vs MEO vs GEO) และแถบการหมุนเวียนอากาศโลก',
+        subtitle: 'ยิ่งสูงคาบโคจรยิ่งนาน (GEO คาบ = 24 ชม. จึงค้างเหนือจุดเดิมบนโลกตลอดเวลา)',
+        render: () => svgBox('ระดับความสูงวงโคจรดาวเทียมรอบโลก', 'LEO (สำรวจ/ISS ~400–2,000 km) • MEO (GPS ~20,200 km) • GEO (สื่อสาร/อุตุฯ ~35,786 km)', '0 0 600 185', [
+          React.createElement('circle', { key: 'geo', cx: 140, cy: 95, r: 82, fill: 'none', stroke: '#f59e0b', strokeWidth: 1.8, strokeDasharray: '5 4' }),
+          React.createElement('circle', { key: 'meo', cx: 140, cy: 95, r: 58, fill: 'none', stroke: '#8b5cf6', strokeWidth: 1.8, strokeDasharray: '4 3' }),
+          React.createElement('circle', { key: 'leo', cx: 140, cy: 95, r: 36, fill: 'none', stroke: '#10b981', strokeWidth: 1.8 }),
+          React.createElement('circle', { key: 'earth', cx: 140, cy: 95, r: 22, fill: '#0ea5e9', fillOpacity: 0.35, stroke: '#0ea5e9', strokeWidth: 2 }),
+          txt(140, 99, 'โลก', { fontSize: 11, fontWeight: 'bold' }),
+          txt(260, 48, 'LEO (200–2,000 km): สถานีอวกาศ ISS, THEOS-2', { textAnchor: 'start', fontSize: 11, fill: '#10b981', fontWeight: 'bold' }),
+          txt(260, 88, 'MEO (~20,200 km): ดาวเทียมนำทาง GPS / Galileo', { textAnchor: 'start', fontSize: 11, fill: '#8b5cf6', fontWeight: 'bold' }),
+          txt(260, 128, 'GEO (~35,786 km): ดาวเทียมค้างฟ้า (Thaicom, Himawari)', { textAnchor: 'start', fontSize: 11, fill: '#d97706', fontWeight: 'bold' }),
+          txt(260, 162, '• การหมุนเวียนโลก: แรงคอริออลิสเบนลมซีกโลกเหนือไปทางขวา', { textAnchor: 'start', fontSize: 11 })
+        ])
+      };
+    }
+
+    // 17. Biology: Biomolecules / Movement / Behavior
+    if (text.includes('สิ่งมีชีวิต') || text.includes('เคลื่อนที่ของสิ่งมีชีวิต') || text.includes('พฤติกรรม')) {
+      return {
+        title: 'สรุปสารชีวโมเลกุล 4 กลุ่มหลัก และกลไกการตอบสนองของสิ่งมีชีวิต',
+        subtitle: 'คาร์โบไฮเดรต (พลังงานด่วน) • ลิพิด (สำรองพลังงาน/เยื่อหุ้ม) • โปรตีน (โครงสร้าง/เอนไซม์) • กรดนิวคลีอิก (พันธุกรรม)',
+        render: () => svgBox('สารชีวโมเลกุลพื้นฐานของสิ่งมีชีวิต (Monomer → Polymer)', 'จำง่ายๆ: น้ำตาลเดี่ยว / กรดไขมัน / กรดอะมิโน / นิวคลีโอไทด์', '0 0 600 175', [
+          ...[
+            ['คาร์โบไฮเดรต', 'Monomer: กลูโคส', 'พลังงานหลัก (4 kcal/g)', 25, '#10b981'],
+            ['โปรตีน', 'Monomer: กรดอะมิโน', 'เอนไซม์/กล้ามเนื้อ (4 kcal/g)', 168, '#0ea5e9'],
+            ['ลิพิด (ไขมัน)', 'กรดไขมัน + กลีเซอรอล', 'พลังงานสูง (9 kcal/g)', 311, '#f59e0b'],
+            ['กรดนิวคลีอิก', 'Monomer: นิวคลีโอไทด์', 'DNA / RNA พันธุกรรม', 454, '#8b5cf6']
+          ].map(([name, mono, role, x, col]) => React.createElement('g', { key: name }, [
+            React.createElement('rect', { x, y: 25, width: 132, height: 125, rx: 14, fill: col, fillOpacity: 0.12, stroke: col, strokeWidth: 2 }),
+            txt(x + 66, 54, name, { fill: col, fontWeight: 'bold', fontSize: 12 }),
+            txt(x + 66, 86, mono, { fontSize: 10, fontWeight: 'bold' }),
+            txt(x + 66, 118, role, { fontSize: 10 })
+          ]))
+        ])
+      };
+    }
+
     return null;
   }
 

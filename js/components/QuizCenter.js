@@ -108,10 +108,10 @@ function QuizCenter({
       }, `ฝึกทำแบบทดสอบปรนัย 4 ตัวเลือก ครบทั้ง ${allLessons.length} บทเรียน (รวม ${allQuizzes.length} ข้อ) ทั้งวิชาหลักและวิชาเพิ่มเติม พร้อมตรวจคะแนนและดูเฉลยละเอียดทันที`)
     ]),
 
-    // Special Practice Modes: Mistake Review & Timed Mock Exam
+    // Special Practice Modes: Mistake Review, Timed Mock Exam & Case Study
     onStartCustomQuiz && React.createElement('div', {
       key: 'special-quiz-modes',
-      className: 'grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6'
+      className: 'grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6'
     }, [
       // Card 1: Mistake Review
       React.createElement('div', {
@@ -180,6 +180,34 @@ function QuizCenter({
             className: 'px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-xs sm:text-sm font-bold shadow-sm transition-colors'
           }, 'เริ่มสอบจำลอง')
         ])
+      ]),
+
+      // Card 3: A-Level Case Study Passage Mode
+      window.CASE_STUDY_QUIZZES && window.CASE_STUDY_QUIZZES.length > 0 && React.createElement('div', {
+        key: 'case-study-card',
+        className: 'p-5 rounded-2xl bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-slate-800 border border-purple-200 dark:border-purple-800/60 flex flex-col justify-between gap-3'
+      }, [
+        React.createElement('div', null, [
+          React.createElement('div', { className: 'flex items-center justify-between gap-2 mb-1' }, [
+            React.createElement('span', { className: 'font-heading font-bold text-base text-purple-900 dark:text-purple-200' }, '📚 ข้อสอบวิเคราะห์บทความ (A-Level)'),
+            React.createElement('span', { className: 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-purple-600 text-white' }, `${window.CASE_STUDY_QUIZZES.length} ข้อ`)
+          ]),
+          React.createElement('p', { className: 'text-xs text-slate-600 dark:text-slate-300' }, 'โจทย์สถานการณ์จริงและบทความการทดลอง 4 สาขาวิชา (จับเวลา 20 นาที) ฝึกวิเคราะห์ข้อมูลก่อนสอบจริง')
+        ]),
+        React.createElement('button', {
+          type: 'button',
+          onClick: () => onStartCustomQuiz({
+            lesson: {
+              id: '__case_study__',
+              subjectName: 'A-Level Case Study',
+              chapterNumber: `${window.CASE_STUDY_QUIZZES.length} ข้อ`,
+              title: 'ข้อสอบวิเคราะห์บทความและสถานการณ์จริง'
+            },
+            quizzes: window.CASE_STUDY_QUIZZES,
+            timeLimitSeconds: 1200
+          }),
+          className: 'w-full sm:w-auto self-start px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-heading text-xs sm:text-sm font-bold shadow-sm transition-colors'
+        }, 'เริ่มทำข้อสอบบทความ')
       ])
     ]),
 

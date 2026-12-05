@@ -93,7 +93,7 @@ function FormulaHub({
         onClick: () => setShowConverter(s => !s),
         className: 'mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 dark:text-amber-200 border border-amber-300 dark:border-amber-800 transition-colors'
       }, [
-        React.createElement(Icons.Sliders, { size: 15 }),
+        React.createElement(Icons.RefreshCw, { size: 15 }),
         React.createElement('span', null, showConverter ? 'ซ่อนตัวช่วยแปลงหน่วย SI' : 'ตัวช่วยแปลงหน่วย SI ที่ออกสอบบ่อย')
       ])
     ]),

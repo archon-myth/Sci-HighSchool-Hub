@@ -437,9 +437,12 @@ function App() {
 
   // Active quiz session lesson and questions
   const activeQuizLesson = activeQuizLessonId ? allLessons.find(l => l.id === activeQuizLessonId) : null;
-  const activeQuizQuestions = activeQuizLessonId && typeof window.getQuizzesByLessonId === 'function'
-    ? window.getQuizzesByLessonId(activeQuizLessonId)
-    : [];
+  const activeQuizQuestions = React.useMemo(() => {
+    if (activeQuizLessonId && typeof window.getQuizzesByLessonId === 'function') {
+      return window.getQuizzesByLessonId(activeQuizLessonId);
+    }
+    return [];
+  }, [activeQuizLessonId]);
 
   return React.createElement('div', {
     className: 'relative min-h-screen text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200'

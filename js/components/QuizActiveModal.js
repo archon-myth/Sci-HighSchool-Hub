@@ -13,13 +13,17 @@ function QuizActiveModal({
   const [currentIdx, setCurrentIdx] = React.useState(0);
   const [selectedAnswers, setSelectedAnswers] = React.useState({});
   const [isSubmitted, setIsSubmitted] = React.useState(false);
+  const bodyRef = React.useRef(null);
 
-  // Reset state when opening new quiz
+  // Reset state only when opening modal or switching to a different lesson
+  const lessonId = lesson ? lesson.id : null;
   React.useEffect(() => {
+    if (!isOpen) return;
     setCurrentIdx(0);
     setSelectedAnswers({});
     setIsSubmitted(false);
-  }, [lesson, quizzes]);
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  }, [lessonId, isOpen]);
 
   // Close on Escape key
   React.useEffect(() => {
@@ -57,6 +61,7 @@ function QuizActiveModal({
     const percentage = Math.round((score / total) * 100);
 
     setIsSubmitted(true);
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
 
     // Trigger Confetti if score >= 80%
     if (percentage >= 80 && typeof confetti === 'function') {
@@ -94,6 +99,7 @@ function QuizActiveModal({
     setSelectedAnswers({});
     setIsSubmitted(false);
     setCurrentIdx(0);
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
   };
 
   const score = calculateScore();
@@ -148,6 +154,7 @@ function QuizActiveModal({
       // Body Area
       React.createElement('div', {
         key: 'quiz-body',
+        ref: bodyRef,
         className: 'p-5 sm:p-7 overflow-y-auto flex-1'
       }, isSubmitted ? (
         // ================= RESULT VIEW =================
@@ -216,7 +223,7 @@ function QuizActiveModal({
                     'คำตอบของคุณ: ',
                     userChoice !== undefined
                       ? [
-                          `${String.fromCharCode(65 + userChoice)}. `,
+                          `${['ก', 'ข', 'ค', 'ง'][userChoice] || String.fromCharCode(65 + userChoice)}. `,
                           window.RichText ? window.RichText.inline(q.options[userChoice], `rev-ua-${idx}`) : q.options[userChoice]
                         ]
                       : 'ไม่ได้ตอบ'
@@ -224,7 +231,7 @@ function QuizActiveModal({
                   !isCorrect && React.createElement('div', {
                     className: 'text-emerald-700 dark:text-emerald-400 font-semibold'
                   }, [
-                    `คำตอบที่ถูกต้อง: ${String.fromCharCode(65 + q.answer)}. `,
+                    `คำตอบที่ถูกต้อง: ${['ก', 'ข', 'ค', 'ง'][q.answer] || String.fromCharCode(65 + q.answer)}. `,
                     window.RichText ? window.RichText.inline(q.options[q.answer], `rev-ca-${idx}`) : q.options[q.answer]
                   ])
                 ]),
@@ -252,10 +259,29 @@ function QuizActiveModal({
               React.createElement('span', null, `ตอบแล้ว ${answeredCount} / ${total}`)
             ]),
             React.createElement('div', {
-              className: 'w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden'
+              className: 'w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-3'
             }, React.createElement('div', {
               className: 'h-full bg-gradient-to-r from-pink-500 to-sky-500 transition-all duration-300',
               style: { width: `${((currentIdx + 1) / total) * 100}%` }
+            })),
+            // Quick Question Navigator Pills
+            React.createElement('div', {
+              className: 'flex items-center gap-1.5 flex-wrap'
+            }, quizzes.map((qItem, qIdx) => {
+              const isCurrent = qIdx === currentIdx;
+              const isAnswered = selectedAnswers[qItem.id] !== undefined;
+              return React.createElement('button', {
+                key: qItem.id,
+                type: 'button',
+                onClick: () => setCurrentIdx(qIdx),
+                className: `w-8 h-8 rounded-xl font-heading text-xs font-bold transition-all border ${
+                  isCurrent
+                    ? 'bg-gradient-to-r from-pink-500 to-sky-500 text-white border-transparent shadow-sm scale-105'
+                    : isAnswered
+                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+                    : 'bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+                }`
+              }, qIdx + 1);
             }))
           ]),
 
@@ -339,20 +365,30 @@ function QuizActiveModal({
           React.createElement('span', null, 'ข้อย้อนหลัง')
         ]),
 
-        currentIdx < total - 1 ? React.createElement('button', {
-          key: 'btn-next-q',
-          onClick: () => setCurrentIdx(prev => Math.min(total - 1, prev + 1)),
-          className: 'px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-xs sm:text-sm font-medium flex items-center gap-1 transition-colors'
+        React.createElement('div', {
+          key: 'footer-right-actions',
+          className: 'flex items-center gap-2'
         }, [
-          React.createElement('span', null, 'ข้อถัดไป'),
-          React.createElement(Icons.ChevronRight, { size: 16 })
-        ]) : React.createElement('button', {
-          key: 'btn-submit-q',
-          onClick: handleSubmitQuiz,
-          className: 'px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-md shadow-emerald-600/20 transition-all'
-        }, [
-          React.createElement(Icons.CheckCircle, { size: 16 }),
-          React.createElement('span', null, 'ส่งคำตอบตรวจคะแนน')
+          currentIdx < total - 1 && React.createElement('button', {
+            key: 'btn-next-q',
+            onClick: () => setCurrentIdx(prev => Math.min(total - 1, prev + 1)),
+            className: 'px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading text-xs sm:text-sm font-medium flex items-center gap-1 transition-colors'
+          }, [
+            React.createElement('span', null, 'ข้อถัดไป'),
+            React.createElement(Icons.ChevronRight, { size: 16 })
+          ]),
+          (currentIdx === total - 1 || answeredCount === total) && React.createElement('button', {
+            key: 'btn-submit-q',
+            onClick: handleSubmitQuiz,
+            className: `px-5 py-2 rounded-xl font-heading text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all ${
+              answeredCount === total
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20'
+                : 'bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/20'
+            }`
+          }, [
+            React.createElement(Icons.CheckCircle, { size: 16 }),
+            React.createElement('span', null, answeredCount === total ? 'ส่งคำตอบตรวจคะแนน' : `ส่งคำตอบ (${answeredCount}/${total} ข้อ)`)
+          ])
         ])
       ])
     ])
